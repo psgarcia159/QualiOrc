@@ -1,0 +1,9 @@
+SCC = This is a Source Code Control file
+
+[QualiComp.vbp]
+SCC_Aux_Path = "\\vatapa\sistemas\VssVB6"
+SCC_Project_Name = "$/Qualipro/QualiOrc", LAAAAAAA
+
+[QualiORC.vbp]
+SCC_Aux_Path =\\vatapa\sistemas\VssVB6
+SCC_Project_Name ="$/Qualipro/QualiOrc", LAAAAAAA

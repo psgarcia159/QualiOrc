@@ -1,0 +1,323 @@
+[Root]
+Most Recent Package=Setup QualiOrc
+
+
+[Package|Setup QualiOrc|Root]
+SubWizProgID=PDWizard.SetupPkgSubWiz
+BuildFolder=D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Package
+
+[Package|Setup QualiOrc|Configure DAO ISAMs]
+Applicable=Yes
+Xbase=No
+Excel=Yes
+Exchange=No
+Text=No
+Jet 2.x=Yes
+Lotus=No
+Paradox=No
+
+[Package|Setup QualiOrc|Configure DAO ODBC]
+JetWorkspace=
+ODBCDirect=
+
+[Package|Setup QualiOrc|Files Found]
+
+[Package|Setup QualiOrc|Files Released]
+SSCSDK80.DLL=
+
+[Package|Setup QualiOrc|Missing Dependency Information]
+C:\Windows\System32\DBImage.ocx=
+C:\Program Files\Microsoft Office\Office12\EXCEL.EXE=
+C:\Program Files\Seagate Software\Report Designer Component\craxdrt.dll=
+C:\Windows\System32\HP32V301.DLL=
+
+[Package|Setup QualiOrc|Out-of-Date Dependency Information]
+C:\Windows\System32\tdbg7.ocx=
+C:\Windows\System32\mscomct2.ocx=
+C:\Windows\System32\msdatgrd.ocx=
+C:\Windows\System32\tdbgpp7.dll=
+C:\Windows\System32\todgub7.dll=
+C:\Windows\System32\msmask32.ocx=
+C:\Windows\System32\Dblist32.ocx=
+C:\Windows\System32\scrrun.dll=
+C:\Windows\System32\msstdfmt.dll=
+
+[Package|Setup QualiOrc|Files Added]
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelAcompanhamento.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Anual.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico QD Acumulado.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico QD CR.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico_.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico_ExibeCR.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analiticoant.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_AnaliticoCR.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Sintetico.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_SinteticoCR.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Quadro.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Quadro_CR.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_QuadroCR.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Rateio.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_FCaixa.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_FCaixaANT.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_Resultado ANT.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_Resultado.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal_FCaixa.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal_Resultado.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Periodo.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelItensInvestimento.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelOrcadoRealizado.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelOrcadoRealizadoCR.rpt=
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelPAAssociacao.rpt=
+
+[Package|Setup QualiOrc|Files Removed]
+
+[Package|Setup QualiOrc|Files In Project]
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\QualiORC.exe=Yes
+C:\Windows\System32\msvbvm60.dll=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\OLEAUT32.DLL=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\OLEPRO32.DLL=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\ASYCFILT.DLL=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\STDOLE2.TLB=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\COMCAT.DLL=Yes
+C:\Windows\System32\HP32V301.DLL=Yes
+C:\Program Files\Common Files\microsoft shared\DAO\DAO350.DLL=Yes
+C:\Windows\System32\MSJET35.DLL=Yes
+C:\Windows\System32\MSJTER35.DLL=Yes
+C:\Windows\System32\MSJINT35.DLL=Yes
+C:\Windows\System32\vbajet32.dll=Yes
+C:\Windows\System32\expsrv.dll=Yes
+C:\Windows\System32\MSRD2X35.DLL=Yes
+C:\Windows\System32\MSREPL35.DLL=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MSVCRT40.DLL=Yes
+C:\Windows\System32\VB5DB.DLL=Yes
+C:\Windows\System32\MSRDO20.DLL=Yes
+C:\Windows\System32\RDOCURS.DLL=Yes
+C:\Program Files\TDBG5\xarray32.ocx=Yes
+C:\Windows\System32\MSBIND.DLL=Yes
+C:\Windows\System32\msstdfmt.dll=Yes
+C:\Windows\System32\scrrun.dll=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MSVCRT.DLL=Yes
+C:\Program Files\Seagate Software\Viewers\ActiveXViewer\crviewer.dll=Yes
+C:\Program Files\Seagate Software\Report Designer Component\craxdrt.dll=Yes
+C:\Program Files\Seagate Software\Report Designer Component\craxddrt.dll=Yes
+C:\Windows\System32\Implode.dll=Yes
+C:\Windows\System32\Crpaig80.dll=Yes
+C:\Windows\System32\mfc42.dll=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\pg32conv.dll=Yes
+C:\Windows\System32\P2smon.dll=Yes
+C:\Program Files\Microsoft Office\Office12\EXCEL.EXE=Yes
+C:\Windows\System32\MSRDC20.OCX=Yes
+C:\Windows\System32\TABCTL32.OCX=Yes
+C:\Windows\System32\Dblist32.ocx=Yes
+C:\Windows\System32\comdlg32.ocx=Yes
+C:\Windows\System32\COMCTL32.OCX=Yes
+C:\Windows\System32\msmask32.ocx=Yes
+C:\Windows\System32\todg7.ocx=Yes
+C:\Windows\System32\todgub7.dll=Yes
+C:\Windows\System32\tdbgpp7.dll=Yes
+C:\Windows\System32\THREED32.OCX=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MFC40.DLL=Yes
+C:\Windows\System32\msdatgrd.ocx=Yes
+C:\Windows\System32\MSADODC.OCX=Yes
+C:\Windows\System32\MSDATLST.OCX=Yes
+C:\Windows\System32\SYSINFO.OCX=Yes
+C:\Windows\System32\mscomct2.ocx=Yes
+C:\Windows\System32\DBImage.ocx=Yes
+C:\Windows\System32\RICHTX32.OCX=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\RICHED32.DLL=Yes
+C:\Windows\System32\tdbg7.ocx=Yes
+C:\Windows\System32\MSEXCL35.DLL=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MDAC_TYP.EXE=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP.EXE=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP1.EXE=Yes
+C:\Windows\System32\VB6STKIT.DLL=Yes
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\ST6UNST.EXE=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelAcompanhamento.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Anual.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico QD Acumulado.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico QD CR.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico_.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico_ExibeCR.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analiticoant.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_AnaliticoCR.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Sintetico.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_SinteticoCR.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Quadro.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Quadro_CR.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_QuadroCR.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Rateio.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_FCaixa.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_FCaixaANT.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_Resultado ANT.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_Resultado.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal_FCaixa.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal_Resultado.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Periodo.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelItensInvestimento.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelOrcadoRealizado.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelOrcadoRealizadoCR.rpt=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelPAAssociacao.rpt=Yes
+
+[Package|Setup QualiOrc|Configure Registry Files]
+Applicable=No
+
+[Package|Setup QualiOrc|Configure Remote Servers]
+Applicable=No
+
+[Package|Setup QualiOrc|Install Locations]
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\QualiORC.exe=$(AppPath)
+C:\Windows\System32\msvbvm60.dll=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\OLEAUT32.DLL=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\OLEPRO32.DLL=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\ASYCFILT.DLL=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\STDOLE2.TLB=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\COMCAT.DLL=$(WinSysPathSysFile)
+C:\Windows\System32\HP32V301.DLL=$(WinSysPath)
+C:\Program Files\Common Files\microsoft shared\DAO\DAO350.DLL=$(MSDAOPath)
+C:\Windows\System32\MSJET35.DLL=$(WinSysPathSysFile)
+C:\Windows\System32\MSJTER35.DLL=$(WinSysPathSysFile)
+C:\Windows\System32\MSJINT35.DLL=$(WinSysPathSysFile)
+C:\Windows\System32\vbajet32.dll=$(WinSysPathSysFile)
+C:\Windows\System32\expsrv.dll=$(WinSysPathSysFile)
+C:\Windows\System32\MSRD2X35.DLL=$(WinSysPathSysFile)
+C:\Windows\System32\MSREPL35.DLL=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MSVCRT40.DLL=$(WinSysPathSysFile)
+C:\Windows\System32\VB5DB.DLL=$(WinSysPath)
+C:\Windows\System32\MSRDO20.DLL=$(WinSysPath)
+C:\Windows\System32\RDOCURS.DLL=$(WinSysPath)
+C:\Program Files\TDBG5\xarray32.ocx=$(WinSysPath)
+C:\Windows\System32\MSBIND.DLL=$(WinSysPath)
+C:\Windows\System32\msstdfmt.dll=$(WinSysPath)
+C:\Windows\System32\scrrun.dll=$(WinSysPath)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MSVCRT.DLL=$(WinSysPathSysFile)
+C:\Program Files\Seagate Software\Viewers\ActiveXViewer\crviewer.dll=$(WinSysPath)
+C:\Program Files\Seagate Software\Report Designer Component\craxdrt.dll=$(WinSysPath)
+C:\Program Files\Seagate Software\Report Designer Component\craxddrt.dll=$(WinSysPath)
+C:\Windows\System32\Implode.dll=$(AppPath)
+C:\Windows\System32\Crpaig80.dll=$(WinSysPath)
+C:\Windows\System32\mfc42.dll=$(WinSysPath)
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\pg32conv.dll=$(AppPath)
+C:\Windows\System32\P2smon.dll=$(WinSysPath)
+C:\Program Files\Microsoft Office\Office12\EXCEL.EXE=$(AppPath)
+C:\Windows\System32\MSRDC20.OCX=$(WinSysPath)
+C:\Windows\System32\TABCTL32.OCX=$(WinSysPath)
+C:\Windows\System32\Dblist32.ocx=$(WinSysPath)
+C:\Windows\System32\comdlg32.ocx=$(WinSysPath)
+C:\Windows\System32\COMCTL32.OCX=$(WinSysPath)
+C:\Windows\System32\msmask32.ocx=$(WinSysPath)
+C:\Windows\System32\todg7.ocx=$(WinSysPath)
+C:\Windows\System32\todgub7.dll=$(WinSysPath)
+C:\Windows\System32\tdbgpp7.dll=$(WinSysPath)
+C:\Windows\System32\THREED32.OCX=$(WinSysPath)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MFC40.DLL=$(WinSysPathSysFile)
+C:\Windows\System32\msdatgrd.ocx=$(WinSysPath)
+C:\Windows\System32\MSADODC.OCX=$(WinSysPath)
+C:\Windows\System32\MSDATLST.OCX=$(WinSysPath)
+C:\Windows\System32\SYSINFO.OCX=$(WinSysPath)
+C:\Windows\System32\mscomct2.ocx=$(WinSysPath)
+C:\Windows\System32\DBImage.ocx=$(WinSysPath)
+C:\Windows\System32\RICHTX32.OCX=$(WinSysPath)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\RICHED32.DLL=$(WinSysPathSysFile)
+C:\Windows\System32\tdbg7.ocx=$(WinSysPath)
+C:\Windows\System32\MSEXCL35.DLL=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MDAC_TYP.EXE=$(AppPath)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP.EXE=$(AppPath)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP1.EXE=$(WinPath)
+C:\Windows\System32\VB6STKIT.DLL=$(WinSysPathSysFile)
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\ST6UNST.EXE=$(WinPath)
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelAcompanhamento.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Anual.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico QD Acumulado.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico QD CR.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico_.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico_ExibeCR.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analiticoant.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_AnaliticoCR.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Sintetico.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_SinteticoCR.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Quadro.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Quadro_CR.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_QuadroCR.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Rateio.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_FCaixa.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_FCaixaANT.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_Resultado ANT.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_Resultado.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal_FCaixa.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal_Resultado.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Periodo.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelItensInvestimento.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelOrcadoRealizado.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelOrcadoRealizadoCR.rpt=$(AppPath)\Relatorios
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelPAAssociacao.rpt=$(AppPath)\Relatorios
+
+[Package|Setup QualiOrc|Configure Shared Files]
+Applicable=Yes
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\QualiORC.exe=No
+C:\Windows\System32\Implode.dll=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\pg32conv.dll=No
+C:\Program Files\Microsoft Office\Office12\EXCEL.EXE=No
+C:\Program Files\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MDAC_TYP.EXE=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelAcompanhamento.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Anual.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico QD Acumulado.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico QD CR.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico_.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analitico_ExibeCR.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Analiticoant.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_AnaliticoCR.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_Sintetico.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Mensal_SinteticoCR.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Quadro.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Quadro_CR.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_QuadroCR.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemCustos_Rateio.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_FCaixa.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_FCaixaANT.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_Resultado ANT.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Anual_Resultado.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal_FCaixa.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Mensal_Resultado.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelDemOrcamento_Periodo.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelItensInvestimento.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelOrcadoRealizado.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelOrcadoRealizadoCR.rpt=No
+D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Relatorios\RelPAAssociacao.rpt=No
+
+[Package|Setup QualiOrc|Distribution]
+Type=single
+Size=
+Title=QualiORC
+
+[Package|Setup QualiOrc|IconGroups]
+Group0=QualiORC
+PrivateGroup0=-1
+Parent0=$(Programs)
+
+[Package|Setup QualiOrc|QualiORC]
+Icon1=QualiORC.exe
+Title1=QualiORC
+StartIn1=$(AppPath)
+Key1=Icon1
+
+[Package|Setup QualiOrc|Package]
+PackageFolder=D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Package
+ProjectFolder=D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc
+ServerSideCab=
+File1=D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Package\setup.exe
+File2=D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Package\Setup.Lst
+File3=D:\QUALIDADOS\Projetos\VB6\Qualipro\QualiOrc\Package\QualiORC.CAB
+Handler1=PDWizard.FolderDplySubWiz
+Handler2=PDWizard.WebPostDplySubWiz
