@@ -547,7 +547,7 @@ Private Sub CmdExcluir_Click()
        
     cboLocalizar.Text = ""
     TDBGrid1.SetFocus
-    TDBGrid1.Col = 0
+    TDBGrid1.col = 0
     
     Exit Sub
     

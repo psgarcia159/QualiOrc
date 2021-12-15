@@ -15,15 +15,15 @@ Begin VB.Form TelaSaldoPAlternativos
    ScaleMode       =   0  'User
    ScaleWidth      =   10467
    Begin Threed.SSPanel PanTipo 
-      Height          =   2190
-      Left            =   390
+      Height          =   2790
+      Left            =   1560
       TabIndex        =   0
-      Top             =   1215
+      Top             =   1200
       Visible         =   0   'False
-      Width           =   8145
+      Width           =   5745
       _Version        =   65536
-      _ExtentX        =   14367
-      _ExtentY        =   3863
+      _ExtentX        =   10134
+      _ExtentY        =   4921
       _StockProps     =   15
       Caption         =   " Cadastro de Saldo"
       ForeColor       =   16711680
@@ -40,12 +40,20 @@ Begin VB.Form TelaSaldoPAlternativos
       BorderWidth     =   1
       BevelInner      =   1
       Alignment       =   0
-      Begin VB.TextBox TxtVlDepreciacao 
+      Begin VB.TextBox TxtVlGerencial 
          Height          =   405
-         Left            =   1515
+         Left            =   1560
+         MaxLength       =   50
+         TabIndex        =   11
+         Top             =   1320
+         Width           =   2340
+      End
+      Begin VB.TextBox TxtVlOficial 
+         Height          =   405
+         Left            =   1560
          MaxLength       =   50
          TabIndex        =   3
-         Top             =   735
+         Top             =   720
          Width           =   2340
       End
       Begin VB.CommandButton CmdConfirmar 
@@ -62,7 +70,7 @@ Begin VB.Form TelaSaldoPAlternativos
          Height          =   375
          Left            =   1800
          TabIndex        =   2
-         Top             =   1440
+         Top             =   2040
          Width           =   975
       End
       Begin VB.CommandButton CmdCancelar 
@@ -79,13 +87,13 @@ Begin VB.Form TelaSaldoPAlternativos
          Height          =   375
          Left            =   2880
          TabIndex        =   1
-         Top             =   1440
+         Top             =   2040
          Width           =   975
       End
-      Begin VB.Label Label3 
+      Begin VB.Label Label1 
          Alignment       =   1  'Right Justify
          BackColor       =   &H00E0E0E0&
-         Caption         =   "Valor:"
+         Caption         =   "Gerencial:"
          BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -96,10 +104,29 @@ Begin VB.Form TelaSaldoPAlternativos
             Strikethrough   =   0   'False
          EndProperty
          Height          =   255
-         Left            =   165
-         TabIndex        =   4
-         Top             =   890
+         Left            =   240
+         TabIndex        =   12
+         Top             =   1470
          Width           =   1215
+      End
+      Begin VB.Label Label3 
+         Alignment       =   1  'Right Justify
+         BackColor       =   &H00E0E0E0&
+         Caption         =   "Oficial:"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   720
+         TabIndex        =   4
+         Top             =   885
+         Width           =   735
       End
    End
    Begin TrueOleDBGrid70.TDBGrid TDBGrid1 
@@ -144,11 +171,17 @@ Begin VB.Form TelaSaldoPAlternativos
       Columns(2)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
       Columns(3)._VlistStyle=   0
       Columns(3)._MaxComboItems=   5
-      Columns(3).Caption=   "Saldo"
-      Columns(3).DataField=   "saldo"
+      Columns(3).Caption=   "Saldo Oficial"
+      Columns(3).DataField=   "saldo_oficial"
       Columns(3).NumberFormat=   "Standard"
       Columns(3)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
-      Columns.Count   =   4
+      Columns(4)._VlistStyle=   0
+      Columns(4)._MaxComboItems=   5
+      Columns(4).Caption=   "Saldo Gerencial"
+      Columns(4).DataField=   "saldo_gerencial"
+      Columns(4).NumberFormat=   "Standard"
+      Columns(4)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
+      Columns.Count   =   5
       Splits(0)._UserFlags=   0
       Splits(0).ExtendRightColumn=   -1  'True
       Splits(0).MarqueeStyle=   3
@@ -158,7 +191,7 @@ Begin VB.Form TelaSaldoPAlternativos
       Splits(0).DividerColor=   12632256
       Splits(0).SpringMode=   0   'False
       Splits(0)._PropDict=   "_ColumnProps,515,0;_UserFlags,518,3"
-      Splits(0)._ColumnProps(0)=   "Columns.Count=4"
+      Splits(0)._ColumnProps(0)=   "Columns.Count=5"
       Splits(0)._ColumnProps(1)=   "Column(0).Width=4233"
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
       Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=4154"
@@ -192,6 +225,13 @@ Begin VB.Form TelaSaldoPAlternativos
       Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=20"
       Splits(0)._ColumnProps(32)=   "Column(3).WrapText=1"
       Splits(0)._ColumnProps(33)=   "Column(3).Order=4"
+      Splits(0)._ColumnProps(34)=   "Column(4).Width=2725"
+      Splits(0)._ColumnProps(35)=   "Column(4).DividerColor=0"
+      Splits(0)._ColumnProps(36)=   "Column(4)._WidthInPix=2646"
+      Splits(0)._ColumnProps(37)=   "Column(4)._EditAlways=0"
+      Splits(0)._ColumnProps(38)=   "Column(4)._ColStyle=20"
+      Splits(0)._ColumnProps(39)=   "Column(4).WrapText=1"
+      Splits(0)._ColumnProps(40)=   "Column(4).Order=5"
       Splits.Count    =   1
       PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
@@ -223,7 +263,7 @@ Begin VB.Form TelaSaldoPAlternativos
       _StyleDefs(7)   =   ":id=1,.underline=0,.strikethrough=0,.charset=0"
       _StyleDefs(8)   =   ":id=1,.fontname=MS Sans Serif"
       _StyleDefs(9)   =   "CaptionStyle:id=4,.parent=2,.namedParent=37"
-      _StyleDefs(10)  =   "HeadingStyle:id=2,.parent=1,.namedParent=34,.bold=-1,.fontsize=825,.italic=0"
+      _StyleDefs(10)  =   "HeadingStyle:id=2,.parent=1,.namedParent=34,.bold=0,.fontsize=825,.italic=0"
       _StyleDefs(11)  =   ":id=2,.underline=0,.strikethrough=0,.charset=0"
       _StyleDefs(12)  =   ":id=2,.fontname=MS Sans Serif"
       _StyleDefs(13)  =   "FooterStyle:id=3,.parent=1,.namedParent=35,.bold=0,.fontsize=825,.italic=0"
@@ -265,27 +305,31 @@ Begin VB.Form TelaSaldoPAlternativos
       _StyleDefs(49)  =   "Splits(0).Columns(3).HeadingStyle:id=47,.parent=14"
       _StyleDefs(50)  =   "Splits(0).Columns(3).FooterStyle:id=48,.parent=15"
       _StyleDefs(51)  =   "Splits(0).Columns(3).EditorStyle:id=49,.parent=17"
-      _StyleDefs(52)  =   "Named:id=33:Normal"
-      _StyleDefs(53)  =   ":id=33,.parent=0"
-      _StyleDefs(54)  =   "Named:id=34:Heading"
-      _StyleDefs(55)  =   ":id=34,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
-      _StyleDefs(56)  =   ":id=34,.wraptext=-1"
-      _StyleDefs(57)  =   "Named:id=35:Footing"
-      _StyleDefs(58)  =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
-      _StyleDefs(59)  =   "Named:id=36:Selected"
-      _StyleDefs(60)  =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
-      _StyleDefs(61)  =   "Named:id=37:Caption"
-      _StyleDefs(62)  =   ":id=37,.parent=34,.alignment=2"
-      _StyleDefs(63)  =   "Named:id=38:HighlightRow"
-      _StyleDefs(64)  =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
-      _StyleDefs(65)  =   "Named:id=39:EvenRow"
-      _StyleDefs(66)  =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
-      _StyleDefs(67)  =   "Named:id=40:OddRow"
-      _StyleDefs(68)  =   ":id=40,.parent=33"
-      _StyleDefs(69)  =   "Named:id=41:RecordSelector"
-      _StyleDefs(70)  =   ":id=41,.parent=34"
-      _StyleDefs(71)  =   "Named:id=42:FilterBar"
-      _StyleDefs(72)  =   ":id=42,.parent=33"
+      _StyleDefs(52)  =   "Splits(0).Columns(4).Style:id=54,.parent=13"
+      _StyleDefs(53)  =   "Splits(0).Columns(4).HeadingStyle:id=51,.parent=14"
+      _StyleDefs(54)  =   "Splits(0).Columns(4).FooterStyle:id=52,.parent=15"
+      _StyleDefs(55)  =   "Splits(0).Columns(4).EditorStyle:id=53,.parent=17"
+      _StyleDefs(56)  =   "Named:id=33:Normal"
+      _StyleDefs(57)  =   ":id=33,.parent=0"
+      _StyleDefs(58)  =   "Named:id=34:Heading"
+      _StyleDefs(59)  =   ":id=34,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
+      _StyleDefs(60)  =   ":id=34,.wraptext=-1"
+      _StyleDefs(61)  =   "Named:id=35:Footing"
+      _StyleDefs(62)  =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
+      _StyleDefs(63)  =   "Named:id=36:Selected"
+      _StyleDefs(64)  =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
+      _StyleDefs(65)  =   "Named:id=37:Caption"
+      _StyleDefs(66)  =   ":id=37,.parent=34,.alignment=2"
+      _StyleDefs(67)  =   "Named:id=38:HighlightRow"
+      _StyleDefs(68)  =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
+      _StyleDefs(69)  =   "Named:id=39:EvenRow"
+      _StyleDefs(70)  =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
+      _StyleDefs(71)  =   "Named:id=40:OddRow"
+      _StyleDefs(72)  =   ":id=40,.parent=33"
+      _StyleDefs(73)  =   "Named:id=41:RecordSelector"
+      _StyleDefs(74)  =   ":id=41,.parent=34"
+      _StyleDefs(75)  =   "Named:id=42:FilterBar"
+      _StyleDefs(76)  =   ":id=42,.parent=33"
    End
    Begin MSDataListLib.DataCombo cboLocalizar 
       Bindings        =   "TelaSaldoPAlternativos.frx":0015
@@ -589,7 +633,8 @@ End Sub
 
 Private Sub CmdAlterar_Click()
 
-    TxtVlDepreciacao.Text = ""
+    TxtVlOficial.Text = ""
+    TxtVlGerencial.Text = ""
     On Error GoTo MostraErro
 
     TelaSaldoPAlternativos.MousePointer = vbHourglass
@@ -603,19 +648,29 @@ Private Sub CmdAlterar_Click()
     
     If Adodc1.Recordset.Fields("itpd_tx_tipo") = "A" Then
         PanTipo.Visible = True
-        TxtVlDepreciacao.SetFocus
+        TxtVlOficial.SetFocus
         subDesabilitaBotoes
         cboLocalizar.Enabled = False
         TDBGrid1.Enabled = False
         IPDS_CDITEM = Adodc1.Recordset.Fields("itpd_cd_item").Value
-        saldo = Adodc1.Recordset.Fields("saldo").Value
-        TxtVlDepreciacao.Text = Str(saldo)
+        ' saldo oficial
+        saldo = Adodc1.Recordset.Fields("saldo_oficial").Value
+        TxtVlOficial.Text = Str(saldo)
         Dim aux As String
-        aux = funSubstituiCaracter(TxtVlDepreciacao.Text, ".", ",")
+        aux = funSubstituiCaracter(TxtVlOficial.Text, ".", ",")
         If IsNumeric(aux) Then
-            TxtVlDepreciacao.Text = Format$(aux, "##,##0.00")
+            TxtVlOficial.Text = Format$(aux, "##,##0.00")
         Else
-            TxtVlDepreciacao.Text = ""
+            TxtVlOficial.Text = ""
+        End If
+        ' saldo gerencial
+        saldo = Adodc1.Recordset.Fields("saldo_gerencial").Value
+        TxtVlGerencial.Text = Str(saldo)
+        aux = funSubstituiCaracter(TxtVlGerencial.Text, ".", ",")
+        If IsNumeric(aux) Then
+            TxtVlGerencial.Text = Format$(aux, "##,##0.00")
+        Else
+            TxtVlGerencial.Text = ""
         End If
     Else
         'PanTipo.Visible = False
@@ -665,20 +720,25 @@ Private Sub CmdConfirmar_Click()
     XLO_EXISTE.Close
     
     'Função para verificar preenchimento dos campos obrigatórios
-    If TxtVlDepreciacao.Text = "" Then
-        MsgBox "Valor do saldo não informado.", vbCritical + vbOKOnly, "ATENÇÃO"
+    If TxtVlOficial.Text = "" Then
+        MsgBox "Valor do saldo oficial não informado.", vbCritical + vbOKOnly, "ATENÇÃO"
+        Exit Sub
+    End If
+    If TxtVlGerencial.Text = "" Then
+        MsgBox "Valor do saldo gerencial não informado.", vbCritical + vbOKOnly, "ATENÇÃO"
         Exit Sub
     End If
     
     Conexao.BeginTrans
     If IPDS_EXISTE Then
         XGT_SQL = "UPDATE ItensPDiversosSaldo " & _
-                  "SET ipds_vl_ValorDepreciacao = '" & FunTrataFloat(Format(TxtVlDepreciacao, "standard")) & "'" & _
+                  "SET ipds_vl_SaldoOficial = '" & FunTrataFloat(Format(TxtVlOficial, "standard")) & "'" & _
+                  ", ipds_vl_SaldoGerencial = '" & FunTrataFloat(Format(TxtVlGerencial, "standard")) & "'" & _
                   " WHERE plds_cd_pldSaldo = " & Val(IPDS_PLDSALDO) & " and itpd_cd_item = " & Val(IPDS_CDITEM)
         Conexao.Execute XGT_SQL
     Else    'Inclusão
-        XGT_SQL = "INSERT INTO ItensPDiversosSaldo (plds_cd_pldSaldo,ipds_vl_ValorDepreciacao, itpd_cd_item) " & _
-              "VALUES (" & Val(IPDS_PLDSALDO) & ",'" & FunTrataFloat(Format(TxtVlDepreciacao, "standard")) & "'," & Val(IPDS_CDITEM) & ")"
+        XGT_SQL = "INSERT INTO ItensPDiversosSaldo (plds_cd_pldSaldo,ipds_vl_SaldoOficial,ipds_vl_SaldoGerencial, itpd_cd_item) " & _
+              "VALUES (" & Val(IPDS_PLDSALDO) & ",'" & FunTrataFloat(Format(TxtVlOficial, "standard")) & "','" & FunTrataFloat(Format(TxtVlGerencial, "standard")) & "'," & Val(IPDS_CDITEM) & ")"
         Conexao.Execute XGT_SQL
 
     End If
@@ -761,7 +821,7 @@ Private Sub Form_Load()
     Dim selectStr As String
     Dim whereStr As String
     whereStr = " WHERE IPD.pldi_cd_codigo = " & par_pldi_cd_codigo
-    selectStr = "SELECT IPD.itpd_cd_item,ipds_cd_ipdSaldo,plds_cd_pldSaldo,itpd_cd_estruturado,itpd_tx_descricao,itpd_tx_tipo,IPDS.ipds_vl_ValorDepreciacao as saldo FROM ItensPDiversos IPD"
+    selectStr = "SELECT IPD.itpd_cd_item,ipds_cd_ipdSaldo,plds_cd_pldSaldo,itpd_cd_estruturado,itpd_tx_descricao,itpd_tx_tipo,IPDS.ipds_vl_SaldoOficial as saldo_oficial,IPDS.ipds_vl_SaldoGerencial as saldo_gerencial FROM ItensPDiversos IPD"
     subCarregaDadosNV Adodc1, "", "itpd_cd_estruturado", "", selectStr + joinSLD + whereStr + ""
     
     subHabilitaBotoes
@@ -787,11 +847,19 @@ Private Sub Form_Unload(Cancel As Integer)
     subManutencaoJanelasAtivas "R", "TelaSaldoPAlternativos"
 End Sub
 
-Private Sub TxtVlDepreciacao_LostFocus()
-    If IsNumeric(TxtVlDepreciacao.Text) Then
-        TxtVlDepreciacao.Text = Format$(TxtVlDepreciacao.Text, "##,##0.00")
+Private Sub TxtVlOficial_LostFocus()
+    If IsNumeric(TxtVlOficial.Text) Then
+        TxtVlOficial.Text = Format$(TxtVlOficial.Text, "##,##0.00")
     Else
-        TxtVlDepreciacao.Text = ""
+        TxtVlOficial.Text = ""
+    End If
+End Sub
+
+Private Sub TxtVlGerencial_LostFocus()
+    If IsNumeric(TxtVlGerencial.Text) Then
+        TxtVlGerencial.Text = Format$(TxtVlGerencial.Text, "##,##0.00")
+    Else
+        TxtVlGerencial.Text = ""
     End If
 End Sub
 

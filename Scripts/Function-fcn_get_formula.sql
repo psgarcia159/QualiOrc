@@ -16,7 +16,7 @@ GO
 ------------------------------------------------------------------------------------------------------
 */
 
-CREATE FUNCTION [dbo].[fcn_get_formula]
+CREATE OR ALTER FUNCTION [dbo].[fcn_get_formula]
 (
 	@pldi_cd_codigo		INT
 )     
@@ -27,11 +27,12 @@ RETURN
 	--
 	-- Seleciona e separa os argumentos das operações (um argumento por linha), devolvendo
 	-- o resultado em formato de tabela, podendo ser utilizada em cursores
+	-- Usando a função Split definida pelo usuário (parte do sistema Qualidados)
 	---------------------------------------------------------------------------------------
 	SELECT itpd_cd_estruturado												AS Resultado,
 		   CAST(ROW_NUMBER() 
 		   OVER(PARTITION BY itpd_cd_estruturado 
-		        ORDER BY (SELECT NULL)) AS INT)	AS Ordem,
+		        ORDER BY (SELECT NULL)) AS INT)								AS Ordem,
 		   REPLACE(Items, ',', '.')											AS Argumento
 	FROM (
 			SELECT itpd_cd_estruturado,
@@ -43,7 +44,7 @@ RETURN
 			WHERE ItensPDiversos.pldi_cd_codigo = @pldi_cd_codigo
 			  AND ItensPDiversos.itpd_tx_tipo = 'S'
 		  ) FF
-	CROSS APPLY dbo.split(itpf_formula_tx, ';')
+	CROSS APPLY Split(itpf_formula_tx, ';')			
 	
 )
 

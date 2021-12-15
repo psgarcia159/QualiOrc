@@ -189,7 +189,6 @@ Begin VB.MDIForm MdiPrincipal
          BeginProperty Panel1 {0713E89F-850A-101B-AFC0-4210102A8DA7} 
             Object.Width           =   10585
             MinWidth        =   10585
-            TextSave        =   ""
             Key             =   ""
             Object.Tag             =   ""
             Object.ToolTipText     =   "Mensagens do Sistema"
@@ -197,7 +196,6 @@ Begin VB.MDIForm MdiPrincipal
          BeginProperty Panel2 {0713E89F-850A-101B-AFC0-4210102A8DA7} 
             Object.Width           =   3069
             MinWidth        =   3069
-            TextSave        =   ""
             Key             =   ""
             Object.Tag             =   ""
             Object.ToolTipText     =   "Empresa Atual"
@@ -206,7 +204,6 @@ Begin VB.MDIForm MdiPrincipal
             Alignment       =   1
             Object.Width           =   2822
             MinWidth        =   2822
-            TextSave        =   ""
             Key             =   ""
             Object.Tag             =   ""
             Object.ToolTipText     =   "Informações sobre o Banco de Dados"
@@ -420,7 +417,13 @@ Begin VB.MDIForm MdiPrincipal
          Caption         =   "&Orçado X Realizado (Plano Alternativo)"
       End
       Begin VB.Menu MnuOrcadoRealizadoTendencia 
-         Caption         =   "Orçado X Realizado X Tendência (Excel)"
+         Caption         =   "Orçado X Realizado X Tendência"
+      End
+      Begin VB.Menu MnuOrcadoRealizadoTendenciaConsolidado 
+         Caption         =   "Orçado X Realizado X Tendência Consolidado"
+      End
+      Begin VB.Menu MnuOrcadoRealizadoTendenciaGerencialOficialConsolidado 
+         Caption         =   "Orçado X Realizado X Tendência Gerencial/Oficial Consolidado"
       End
       Begin VB.Menu MnuRelPlanosAlternativos 
          Caption         =   "&Planos Alternativos"
@@ -733,9 +736,36 @@ Private Sub MnuIndexadores_Click()
 End Sub
 
 Private Sub MnuOrcadoRealizadoTendencia_Click()
-    'Inclusão da rotina de segurança em 15/11/2021 - Paulo S. Garcia
+    ' - Inclusão da rotina de segurança em 15/11/2021 - Paulo S. Garcia
     If Not FunVerifica_Permissao("FrmRelOrcadoRealizadoTendencia", "1") Then Exit Sub
+    MdiPrincipal.MousePointer = vbHourglass
     FrmRelOrcadoRealizadoTendencia.Show
+    If FunLocalizaJanelasAtivas("FrmRelOrcadoRealizadoTendencia") <> -1 Then
+        FrmRelOrcadoRealizadoTendencia.SetFocus
+    End If
+    MdiPrincipal.MousePointer = vbDefault
+End Sub
+
+Private Sub MnuOrcadoRealizadoTendenciaConsolidado_Click()
+    ' - Inclusão da rotina de segurança em 06/12/2021 - Paulo S. Garcia
+    If Not FunVerifica_Permissao("FrmRelOrcadoRealizadoTendenciaCons", "1") Then Exit Sub
+    MdiPrincipal.MousePointer = vbHourglass
+    FrmRelOrcadoRealizadoTendenciaCons.Show
+    If FunLocalizaJanelasAtivas("FrmRelOrcadoRealizadoTendenciaCons") <> -1 Then
+        FrmRelOrcadoRealizadoTendenciaCons.SetFocus
+    End If
+    MdiPrincipal.MousePointer = vbDefault
+End Sub
+
+Private Sub MnuOrcadoRealizadoTendenciaGerencialOficialConsolidado_Click()
+    ' - Inclusão da rotina de segurança em 06/12/2021 - Paulo S. Garcia
+    If Not FunVerifica_Permissao("FrmRelOrcaRealTendGerOfiCons", "1") Then Exit Sub
+    MdiPrincipal.MousePointer = vbHourglass
+    FrmRelOrcaRealTendGerOfiCons.Show
+    If FunLocalizaJanelasAtivas("FrmRelOrcaRealTendGerOfiCons") <> -1 Then
+        FrmRelOrcaRealTendGerOfiCons.SetFocus
+    End If
+    MdiPrincipal.MousePointer = vbDefault
 End Sub
 
 Private Sub MnuOrcamento_Click()
@@ -843,12 +873,6 @@ Private Sub MnuRelPlanosAlternativos_Click()
 End Sub
 
 Private Sub MnuSaldos_Click()
-'    MdiPrincipal.MousePointer = vbHourglass
-'    TelaPDiversosSaldo.Show
-'    If FunLocalizaJanelasAtivas("TelaPDiversosSaldo") <> -1 Then
-'        TelaPDiversosSaldo.SetFocus
-'    End If
-'    MdiPrincipal.MousePointer = vbDefault
     
     If Not FunVerifica_Permissao("TelaPDiversosSaldo", "1") Then
         Exit Sub

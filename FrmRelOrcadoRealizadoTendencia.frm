@@ -95,7 +95,7 @@ Begin VB.Form FrmRelOrcadoRealizadoTendencia
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "MM/yyyy"
-         Format          =   114688003
+         Format          =   105185283
          CurrentDate     =   44197
       End
    End
@@ -359,7 +359,7 @@ Private Sub CmdLimpar2_Click()
 End Sub
 
 Private Sub dtpPeriodo_LostFocus()
-    dtpPeriodo.Value = CDate("01/" + CStr(Month(dtpPeriodo.Value)) + "/" + CStr(Year(dtpPeriodo.Value)))
+    DtpPeriodo.Value = CDate("01/" + CStr(Month(DtpPeriodo.Value)) + "/" + CStr(Year(DtpPeriodo.Value)))
 End Sub
 
 Private Sub Form_Load()
@@ -367,7 +367,7 @@ Private Sub Form_Load()
     subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & "ORDER BY cere_cd_estruturado", Estatico
     subConectarControleDadosNV DatPAlternativo, "SELECT * FROM PlanosDiversos WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY pldi_tx_descricao", Estatico
   
-    dtpPeriodo.Value = "01/" & Format(Date, "YYYY")
+    DtpPeriodo.Value = "01/" & Format(Date, "YYYY")
     
 End Sub
 
@@ -379,7 +379,9 @@ Private Sub MskPcr_GotFocus()
 End Sub
 
 Private Sub MskPcr_LostFocus()
+
   MskPcr.PromptInclude = False
+  
   If Trim(MskPcr.Text) <> "" Then
     MskPcr.Mask = Left(pPCRmascara, Len(Trim(MskPcr.Text)) + 1)
     MskPcr.PromptInclude = True
@@ -395,7 +397,9 @@ Private Sub MskPcr_LostFocus()
     CboPcr.BoundText = 0
     CboPcr.Text = ""
   End If
+  
   MskPcr.PromptInclude = True
+  
 End Sub
 
 Private Sub CmdImprimir_Click()
@@ -405,11 +409,10 @@ Private Sub CmdImprimir_Click()
     Dim FiltroCCusto            As String
     Dim FiltroPlanoAlternativo  As String
     Dim XLT_SQL                 As String
-    Dim XLO_RSRELATORIO         As New ADODB.Recordset
-
     
+    '
     ' - Valida campos de seleção/parâmetros
-    ' ---------------------------------------------------
+    ' -------------------------------------------------------------------------
     If CboPAlternativo.Text = "" Then
         MsgBox "Informe o plano alternativo", vbInformation, "INFORMAÇÃO"
         Exit Sub
@@ -422,40 +425,27 @@ Private Sub CmdImprimir_Click()
     
     Me.MousePointer = vbHourglass
     
+    '
     ' - Monta os filtros para impressão no Grid (Header)
-    ' ---------------------------------------------------
+    ' -------------------------------------------------------------------------
     FiltroEmpresa = "Empresa: " & PEmpresa
-    FiltroPeriodo = "Período: " & Format(dtpPeriodo.Value, "MM/YYYY")
+    FiltroPeriodo = "Período: " & Format(DtpPeriodo.Value, "MM/YYYY")
     FiltroCCusto = "Centro Custo: " & DatPcr.Recordset.Fields("cere_cd_Estruturado") & " - " & DatPcr.Recordset.Fields("cere_tx_descricao").Value
     FiltroPlanoAlternativo = "Plano Alternativo: " & CboPAlternativo.Text
-        
+    
+    '
     ' - Monta o SQL para execução da Stored Procedure
-    ' ---------------------------------------------------
+    ' -------------------------------------------------------------------------
     XLT_SQL = "EXEC sp_sel_orcadoXrealizadoXtendencia  " & _
               "@empr_cd_empresa   = " & PCodEmpresa & ", " & _
               "@pldi_cd_codigo    = " & CboPAlternativo.BoundText & ", " & _
               "@crestrutsm        = " & DatPcr.Recordset.Fields("cere_cd_EstrutSM") & ", " & _
-              "@mesAnoCompetencia = '" & Format(dtpPeriodo.Value, "YYYY-MM-DD") & "' "
+              "@mesAnoCompetencia = '" & Format(DtpPeriodo.Value, "YYYY-MM-DD") & "' "
   
-    ' - Abre o recordset, executando o SQL
-    ' ---------------------------------------------------
-    Set XLO_RSRELATORIO = ConexaoRelatorio.Execute(XLT_SQL)
-        
-    ' - Passa filtros e recordset para FrmGrid2Excel
-    ' ---------------------------------------------------
-    FrmGrid2Excel.Caption = "Orçado X Realizado X Tendência"
-    FrmGrid2Excel.lblFiltro01 = FiltroEmpresa
-    FrmGrid2Excel.lblFiltro02 = FiltroCCusto
-    FrmGrid2Excel.lblFiltro03 = FiltroPlanoAlternativo
-    FrmGrid2Excel.lblFiltro04 = FiltroPeriodo
-    FrmGrid2Excel.lblTitulo = "Planilha de Orçamento e Tendência"
-    FrmGrid2Excel.TDBGrid1.Caption = "Orçado X Realizado X Tendência"
-    FrmGrid2Excel.TDBGrid1.DataSource = XLO_RSRELATORIO
-    FrmGrid2Excel.TDBGrid1.Refresh
-    
-    ' - Chama/instancia FrmGrid2Excel passando o recordset
-    ' -----------------------------------------------------
-    FrmGrid2Excel.StartGrid XLO_RSRELATORIO
+    '
+    ' - Chama/instancia TelaGridToExcel passando parâmetros
+    ' -------------------------------------------------------------------------
+    TelaGridToExcel.BuildGrid XLT_SQL, FiltroEmpresa, FiltroCCusto, FiltroPlanoAlternativo, FiltroPeriodo, "Relatório Orçado X Realizado X Tendência", "Emp-" & PCodEmpresa & "_CC-" & DatPcr.Recordset.Fields("cere_cd_Estruturado") & "_PA-" & CboPAlternativo.BoundText
         
     Me.MousePointer = vbDefault
     

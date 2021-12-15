@@ -1,11 +1,6 @@
 USE [admfin_qualidados_prod]
 GO
 
-/****** Object:  StoredProcedure [dbo].[sp_sel_orcadoXrealizadoXtendencia]    Script Date: 20/10/2021 18:29:50 ******/
-DROP PROCEDURE [dbo].[sp_sel_orcadoXrealizadoXtendencia]
-GO
-
-/****** Object:  StoredProcedure [dbo].[sp_sel_orcadoXrealizadoXtendencia]    Script Date: 20/10/2021 18:29:50 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -15,7 +10,7 @@ GO
 /*
 ------------------------------------------------------------------------------------------------------
 	DATA:		06/11/2021
-	VERSÃO:		0.04
+	VERSÃO:		1.00
 	AUTOR: 		Paulo Sérgio Garcia
 	EXEMPLOs: 	EXEC sp_sel_orcadoXrealizadoXtendencia  1, 21, '1000019', '2021-10-01'
 				EXEC sp_sel_orcadoXrealizadoXtendencia
@@ -42,10 +37,13 @@ GO
 		Adequação do SQL dinâmico para atender à necessidade de informação do cliente; redução do 
 		número de colunas extraídas
 		
+	Versão 1.00 - 	05/12/2021
+		Revisão e limpeza do código, liberação para homologação e produção
+		
 ------------------------------------------------------------------------------------------------------
 */
 
-CREATE PROCEDURE [dbo].[sp_sel_orcadoXrealizadoXtendencia]
+CREATE OR ALTER PROCEDURE [dbo].[sp_sel_orcadoXrealizadoXtendencia]
 (
 	@empr_cd_empresa 	INT,			-- Código da Empresa
 	@pldi_cd_codigo		INT,			-- Código do Plano Alternativo
@@ -99,7 +97,7 @@ BEGIN
 			@resultado			VARCHAR(20),	-- Conta que receberá o resultado do cálculo (cursor)
 			@ordem				INT,			-- Sequencia no cálculo/fórmula (tratamento do argumento no cursor)
 			@argumento			VARCHAR(20),	-- Parcelas (contas ou valores) ou operadores ( + | - | * | / )
-			@sql 				VARCHAR(8000),	-- Script SQL dinâmico,
+			@sql 				VARCHAR(MAX),	-- Script SQL dinâmico,
 			@numeroRevisao		INT				-- Número da maior revisão do 1º mês do ano (será considerada para a coluna de orçamento)
 
 	SET @mesCompetencia 	= DATEPART(MONTH, @mesAnoCompetencia)
@@ -204,7 +202,8 @@ BEGIN
 				ITPD.itpd_cd_EstrutSM											AS CodigoEstrutSM,
 				NULL															AS Ano,
 				NULL															AS Mes,
-				ISNULL(IPDS.ipds_vl_ValorDepreciacao, 0)						AS Valor
+				ISNULL(IPDS.ipds_vl_SaldoOficial, 0) +
+				ISNULL(IPDS.ipds_vl_SaldoGerencial, 0) 							AS Valor
 		FROM	ItensPDiversosSaldo					IPDS
 				INNER JOIN  ItensPDiversos			ITPD
 				ON ITPD.itpd_cd_item = IPDS.itpd_cd_item

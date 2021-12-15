@@ -291,18 +291,18 @@ End Function
 
 'TRATA ASPA SIMPLES NO TEXTO
 Public Function FunTrataString(XVariavel As String) As String
-    Dim Cont As Integer
+    Dim cont As Integer
     Dim XResult As String
     
-    Cont = 1
-    While (Cont <= Len(Trim(XVariavel)))
-        If (Mid(XVariavel, Cont, 1) <> "'") Then
-            XResult = XResult + Mid(XVariavel, Cont, 1)
+    cont = 1
+    While (cont <= Len(Trim(XVariavel)))
+        If (Mid(XVariavel, cont, 1) <> "'") Then
+            XResult = XResult + Mid(XVariavel, cont, 1)
         Else
             XResult = XResult + "''"
         End If
 
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
     
     FunTrataString = XResult
@@ -310,16 +310,16 @@ End Function
 
 'TRATA TIRA ASPAS DO TEXTO
 Public Function FunTiraAspas(XVariavel As String) As String
-    Dim Cont As Integer
+    Dim cont As Integer
     Dim XResult As String
     
-    Cont = 1
-    While (Cont <= Len(Trim(XVariavel)))
-        If Asc(Mid(XVariavel, Cont, 1)) <> 39 And Asc(Mid(XVariavel, Cont, 1)) <> 34 Then
-            XResult = XResult + Mid(XVariavel, Cont, 1)
+    cont = 1
+    While (cont <= Len(Trim(XVariavel)))
+        If Asc(Mid(XVariavel, cont, 1)) <> 39 And Asc(Mid(XVariavel, cont, 1)) <> 34 Then
+            XResult = XResult + Mid(XVariavel, cont, 1)
         End If
 
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
     
     FunTiraAspas = XResult
@@ -336,18 +336,18 @@ Public Sub subCentralizaPainel(XLO_PAINEL As SSPanel, XLO_FORMULARIO As Form)
 End Sub
 
 Public Function TrataString(XVariavel As String) As String
-    Dim Cont As Integer
+    Dim cont As Integer
     Dim XResult As String
     
-    Cont = 1
-    While (Cont <= Len(Trim(XVariavel)))
-        If (Mid(XVariavel, Cont, 1) <> "'") Then
-            XResult = XResult + Mid(XVariavel, Cont, 1)
+    cont = 1
+    While (cont <= Len(Trim(XVariavel)))
+        If (Mid(XVariavel, cont, 1) <> "'") Then
+            XResult = XResult + Mid(XVariavel, cont, 1)
         Else
             XResult = XResult + "''"
         End If
 
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
     
     TrataString = XResult
@@ -488,14 +488,14 @@ End Function
 
 'Verifica se Datax é uma data válida
 Function FunVerificaData(ByVal Datax As String) As Integer
-    Dim Mes, Dia, Ano, DiaAux As Integer
+    Dim Mes, Dia, ano, DiaAux As Integer
     
     Datax = Trim$(Datax)
     Dia = Trim$(Left$(Datax, 2))
     Mes = Trim$(Mid$(Datax, 4, 2))
-    Ano = Trim$(Mid$(Datax, 7, 2))
+    ano = Trim$(Mid$(Datax, 7, 2))
     
-    If Len(Dia) <> 2 Or Len(Mes) <> 2 Or Len(Ano) <> 2 Then 'Se tamanho diferente de 8
+    If Len(Dia) <> 2 Or Len(Mes) <> 2 Or Len(ano) <> 2 Then 'Se tamanho diferente de 8
        MsgBox "Formato Correto: DD/MM/AA", 16, "DATA INVÁLIDA"
        FunVerificaData = False
        Exit Function
@@ -523,7 +523,7 @@ Function FunVerificaData(ByVal Datax As String) As Integer
            Case "02"
                 DiaAux = 28
                 'Verifica se o ano é bissexto
-                If (Val(Ano) Mod 4) = 0 Then
+                If (Val(ano) Mod 4) = 0 Then
                    DiaAux = 29
                 End If
                 If Dia < "01" Or Dia > Format(DiaAux, "00") Then
@@ -537,7 +537,7 @@ Function FunVerificaData(ByVal Datax As String) As Integer
                 Exit Function
     End Select
     
-    If Ano < "00" Or Ano > "99" Then
+    If ano < "00" Or ano > "99" Then
        MsgBox "Ano Inválido !", 16, "DATA INVÁLIDA"
        FunVerificaData = False
        Exit Function
@@ -634,15 +634,15 @@ Function FunVerifica_Permissao_SemMsg(ByVal Programa As String, Ordem As String)
 End Function
 
 Function funTrataCabecalho(XVariavel As String) As String
-    Dim Cont As Integer
+    Dim cont As Integer
     Dim XResult As String
     
-    Cont = 1
-    While (Cont <= Len(Trim(XVariavel)))
-        If (Mid(XVariavel, Cont, 1) <> "*") And (Mid(XVariavel, Cont, 1) <> " ") Then
-            XResult = XResult + Mid(XVariavel, Cont, 1)
+    cont = 1
+    While (cont <= Len(Trim(XVariavel)))
+        If (Mid(XVariavel, cont, 1) <> "*") And (Mid(XVariavel, cont, 1) <> " ") Then
+            XResult = XResult + Mid(XVariavel, cont, 1)
         End If
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
     
     funTrataCabecalho = XResult
@@ -968,13 +968,13 @@ End Function
 
 'Define ultimo nivel do plano de contas
 Function FunDefineUltimoNivel(Mascara As String) As Integer
-    Dim x As Integer
+    Dim X As Integer
     Dim xCaracter As String
     Dim xNivel As Integer
     
     xNivel = 0
-    For x = 1 To Len(Mascara)
-        xCaracter = Mid(Mascara, x, 1)
+    For X = 1 To Len(Mascara)
+        xCaracter = Mid(Mascara, X, 1)
         If xCaracter = "." Then
             xNivel = xNivel + 1
         End If
@@ -1657,14 +1657,17 @@ End Function
 
 '
 ' - Função para devolver um array com os nomes (labels) das colunas de uma planilha Excel
+'
+'   Obs.:   Limitado a 702 colunas (A .. ZZ)
+'
 '   Uso:
-'           Dim labels() As String
-'           Dim i        As Integer
-'
-'           labels = funGetExcelColumnNames(123)
-'
-'           For i = LBound(labels) To UBound(labels)
-'               Debug.Print(labels(i))
+'           Dim Labels() As String
+'           Dim I        As Integer
+'           ...
+'           Labels = funGetExcelColumnNames(123)
+'           ...
+'           For I = LBound(Labels) To UBound(Labels)
+'               Debug.Print(Labels(I))
 '           Next
 ' ---------------------------------------------------------------------------------------
 Public Function funGetExcelColumnNames(QtColumns As Integer) As String()
@@ -1715,12 +1718,15 @@ End Function
 
 '
 ' - Função para devolver o nome (label) de uma determinada coluna de uma planilha Excel
+'
+'   Obs.:   Limitado a 702 colunas (A .. ZZ)
+'
 '   Uso:
-'           Dim label    As String
-'
-'           label = funGetExcelColumnName(123)
-'
-'           Debug.Print(label)
+'           Dim Label    As String
+'           ...
+'           Label = funGetExcelColumnName(123)
+'           ...
+'           Debug.Print(Label)
 ' ---------------------------------------------------------------------------------------
 Public Function funGetExcelColumnName(Index As Integer) As String
 
@@ -1733,4 +1739,75 @@ Public Function funGetExcelColumnName(Index As Integer) As String
     funGetExcelColumnName = names(UBound(names))
         
 End Function
+
+'
+' - Função para extrair uma String com os códigos dos itens selecionados em uma ListBox,
+'   separados por qualquer caracter separador (como por exemplo ";").
+'
+'   Obs.: Os itens do ListBox devem estar no seguinte formato (padrão usado no módulo):
+'           "<Codigo> - <Descrição>"
+'
+'   Uso:
+'           Dim Codigos    As String
+'           ...
+'           Codigos = funGetSelectedItems(LsbEmpresas, ";" )
+'           ...
+'           Debug.Print(Codigos)
+' ---------------------------------------------------------------------------------------
+Public Function funGetSelectedItems(XLO_LIST As ListBox, XLT_SEP As String) As String
+
+    Dim XLT_ITENS As String
+    Dim XLI_I     As Integer
+    
+    XLT_ITENS = ""
+    
+    If XLT_SEP = "" Then
+        XLT_SEP = ";"
+    End If
+    
+    For XLI_I = 0 To XLO_LIST.ListCount - 1
+    
+        If XLO_LIST.Selected(XLI_I) Then
+            XLT_ITENS = XLT_ITENS & RTrim(LTrim(Split(XLO_LIST.List(XLI_I), "-")(0))) & XLT_SEP
+        End If
+    
+    Next
+
+    If XLT_ITENS <> "" Then
+         XLT_ITENS = Mid(XLT_ITENS, 1, Len(XLT_ITENS) - Len(XLT_SEP))
+    End If
+
+    funGetSelectedItems = XLT_ITENS
+
+End Function
+
+'
+' - Função para extrair a quantidade dos itens selecionados em uma ListBox.
+'
+'   Uso:
+'           Dim X    As Integer
+'           ...
+'           X = funCountSelectedItems(LsbEmpresas)
+'           ...
+'           Debug.Print(X)
+' ---------------------------------------------------------------------------------------
+Public Function funCountSelectedItems(XLO_LIST As ListBox) As Integer
+
+    Dim XLI_I     As Integer
+    Dim XLI_J     As Integer
+    
+    XLI_J = 0
+    
+    For XLI_I = 0 To XLO_LIST.ListCount - 1
+    
+        If XLO_LIST.Selected(XLI_I) Then
+            XLI_J = XLI_J + 1
+        End If
+    
+    Next
+    
+    funCountSelectedItems = XLI_J
+
+End Function
+
 

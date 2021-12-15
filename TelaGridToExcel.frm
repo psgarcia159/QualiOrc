@@ -1,7 +1,7 @@
 VERSION 5.00
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
-Begin VB.Form FrmGrid2Excel 
+Begin VB.Form TelaGridToExcel 
    ClientHeight    =   9255
    ClientLeft      =   225
    ClientTop       =   555
@@ -12,7 +12,7 @@ Begin VB.Form FrmGrid2Excel
    StartUpPosition =   3  'Windows Default
    Begin VB.CommandButton CmdCancelar 
       Caption         =   "Cancelar"
-      Height          =   375
+      Height          =   360
       Left            =   10005
       TabIndex        =   9
       Top             =   8520
@@ -20,7 +20,7 @@ Begin VB.Form FrmGrid2Excel
    End
    Begin VB.CommandButton CmdExportar 
       Caption         =   "Exportar para Excel"
-      Height          =   375
+      Height          =   360
       Left            =   8085
       TabIndex        =   8
       Top             =   8520
@@ -28,7 +28,7 @@ Begin VB.Form FrmGrid2Excel
    End
    Begin TrueOleDBGrid70.TDBGrid TDBGrid1 
       Height          =   5535
-      Left            =   120
+      Left            =   240
       TabIndex        =   7
       Top             =   2640
       Width           =   19605
@@ -153,7 +153,7 @@ Begin VB.Form FrmGrid2Excel
       BorderStyle     =   0  'None
       Height          =   2175
       Left            =   240
-      Picture         =   "FrmGrid2Excel.frx":0000
+      Picture         =   "TelaGridToExcel.frx":0000
       ScaleHeight     =   2175
       ScaleWidth      =   2175
       TabIndex        =   0
@@ -270,39 +270,85 @@ Begin VB.Form FrmGrid2Excel
       Width           =   7575
    End
 End
-Attribute VB_Name = "FrmGrid2Excel"
+Attribute VB_Name = "TelaGridToExcel"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'
 ' - Declaração/Dimensionamento de objetos utilizados na interface com Excel
 ' -------------------------------------------------------------------------
-Dim XLO_RECORDSET   As ADODB.Recordset
-Dim XLO_FIELD       As ADODB.Field
-Dim XLO_FIELD_VALUE As Variant
-Dim XLO_XLAPP       As Object
-Dim XLO_XLBOOK      As Object
-Dim XLO_XLSHEET     As Object
+Dim XLT_SQL             As String
+Dim XLT_FILTRO_01       As String
+Dim XLT_FILTRO_02       As String
+Dim XLT_FILTRO_03       As String
+Dim XLT_FILTRO_04       As String
+Dim XLT_SHEET_TITLE     As String
+Dim XLT_SHEET_LABEL     As String
+
+Dim XLO_RECORDSET       As ADODB.Recordset
+Dim XLO_FIELD           As ADODB.Field
+Dim XLO_FIELD_VALUE     As Variant
+Dim XLO_XLAPP           As Object
+Dim XLO_XLBOOK          As Object
+Dim XLO_XLSHEET         As Object
 
 Option Explicit
 
-Public Sub StartGrid(XLO_RSRELATORIO As ADODB.Recordset)
+'
+' - Subrotina para criar/montar a tela do Grid
+'   Recebe e armazena os arrays de objetos, passados como parâmetros para a
+'   rotina, monta o Grid e executa o método Show (habilita a montagem e
+'   visualização da tela)
+' -----------------------------------------------------------------------------
+Public Sub BuildGrid(SCRIPT As String, FILTRO_01 As String, FILTRO_02 As String, FILTRO_03 As String, FILTRO_04 As String, SHEET_TITLE As String, SHEET_LABEL As String)
 
-    Set XLO_RECORDSET = XLO_RSRELATORIO
+    '
+    ' - Armazena todos parâmetros passados na chamada da Subrotina em variáveis
+    '   locais, para uso na exportação (CmdExportar) das planilhas para o Excel
+    ' -------------------------------------------------------------------------
+    XLT_SQL = SCRIPT
+    XLT_FILTRO_01 = FILTRO_01
+    XLT_FILTRO_02 = FILTRO_02
+    XLT_FILTRO_03 = FILTRO_03
+    XLT_FILTRO_04 = FILTRO_04
+    XLT_SHEET_TITLE = SHEET_TITLE
+    XLT_SHEET_LABEL = SHEET_LABEL
+                
+    '
+    ' - Abre o Recordset (ADODB.Recordset) com a 1a. ocorrência do array de
+    '   SQLs passado como parâmetro (a planilha consolidada por definição)
+    ' -------------------------------------------------------------------------
+    Set XLO_RECORDSET = ConexaoRelatorio.Execute(XLT_SQL)
     
-    ' - Verifica se XLO_RECORDSET (ADODB.Recordset) tem conteúdo
-    ' ------------------------------------------------------------
+    '
+    ' - Verifica se Recordset  tem conteúdo
+    ' -------------------------------------------------------------------------
     If XLO_RECORDSET.BOF Or XLO_RECORDSET.EOF Then
-    
+
         MsgBox "Não foram encontrados registros para mostrar", vbInformation, "INFORMAÇÃO"
-        
+
         Unload Me
-        
+
     End If
 
-    ' - Exibir o GRID
-    ' ---------------------------------------------------
-    FrmGrid2Excel.Show
+    '
+    ' - Monta a Tela e o Grid, com o 1o. elemento dos arrays
+    ' -------------------------------------------------------------------------
+    Me.Caption = XLT_SHEET_TITLE
+    Me.lblTitulo = XLT_SHEET_TITLE
+    Me.lblFiltro01 = XLT_FILTRO_01
+    Me.lblFiltro02 = XLT_FILTRO_02
+    Me.lblFiltro03 = XLT_FILTRO_03
+    Me.lblFiltro04 = XLT_FILTRO_04
+    Me.TDBGrid1.Caption = XLT_SHEET_TITLE
+    Me.TDBGrid1.DataSource = XLO_RECORDSET
+    Me.TDBGrid1.Refresh
+    
+    '
+    ' - Exibe o GRID
+    ' -------------------------------------------------------------------------
+    Me.Show
 
 End Sub
 
@@ -314,18 +360,20 @@ End Sub
 
 Private Sub CmdExportar_Click()
     
+    '
     ' - Dimensiona/declara os objetos a serem criados/utilizados
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     Dim colCounter  As Integer
     Dim rowCounter  As Integer
     Dim labels()    As String
     Dim Label       As String
-    Dim col         As Integer
+    Dim Col         As Integer
     Dim row         As Integer
     Dim msotrue
     
+    '
     ' - Abre diálogo para selecionar o nome do arquivo a salvar
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     DlgSalvar.DialogTitle = "Arquivo de Exportação Excel"
     DlgSalvar.Filter = "Arquivo de Exportação (*.xls)|*.xls"
     DlgSalvar.DefaultExt = ".xls"
@@ -339,49 +387,62 @@ Private Sub CmdExportar_Click()
         
     Me.MousePointer = vbHourglass
     
+    '
     ' - Cria o objeto Excel.Application e o atribui a XLO_XLBOOK
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     Set XLO_XLAPP = CreateObject("Excel.Application")
     
+'    '
 '    ' - Torna o Excel visivel
-'    ' -----------------------------------------------------------
+'    ' -------------------------------------------------------------------------
 '    XLO_XLAPP.Application.Visible = True
     
+    '
     ' - Abre o Workbook
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     If Dir(DlgSalvar.FileName) = "" Then
         Set XLO_XLBOOK = XLO_XLAPP.Workbooks.Add
     Else
         Set XLO_XLBOOK = XLO_XLAPP.Workbooks.Open(DlgSalvar.FileName)
     End If
     
-    ' - Carrega a primeira planilha no objeto XLO_XLSHEET
-    ' -----------------------------------------------------------
+    '
+    ' - Atribui a primeira planilha ao objeto XLO_XLSHEET e altera o nome
+    ' -------------------------------------------------------------------------
     Set XLO_XLSHEET = XLO_XLBOOK.Worksheets(1)
     
+    If XLT_SHEET_LABEL <> "" Then
+        XLO_XLSHEET.name = XLT_SHEET_LABEL
+    End If
+    
+    '
+    ' - Remove todo o conteúdo eventualmente utilizado na planilha ativa
+    ' -------------------------------------------------------------------------
     XLO_XLSHEET.UsedRange.Clear
     
-    ' - Carrega Array com o label das colunas do recordset
-    ' -----------------------------------------------------------
+    '
+    ' - Carrega Array com o label das colunas do Recordset (.Range)
+    ' -------------------------------------------------------------------------
     rowCounter = XLO_RECORDSET.RecordCount
     colCounter = XLO_RECORDSET.Fields.Count
     
-    labels = funGetExcelColumnNames(colCounter)                     ' - Carrega Array com os nomes das colunas para .Range
+    labels = funGetExcelColumnNames(colCounter)
 
-            
+    '
     ' - Atribui caracteristicas gerais à planilha e prepara a
     '   planilha para receber conteúdo
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     XLO_XLSHEET.Cells.Font.name = "Tahoma"
     XLO_XLSHEET.Cells.Font.Size = 10
     XLO_XLSHEET.Range("8:8").Font.Bold = True
     
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     ' - Cabeçalho do relatório/planilha
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     
+    '
     ' - Definições da célula contendo a imagem (A1)
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     With XLO_XLSHEET.Pictures.Insert(App.Path & "\qualidados144x144.jpg")
          With .ShapeRange
               .LockAspectRatio = msotrue
@@ -395,61 +456,68 @@ Private Sub CmdExportar_Click()
     
     XLO_XLSHEET.Range("A1:B6").MergeCells = True
     
+    '
     ' - Nome da Qualidados (colunas B a P, linha 1)
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     XLO_XLSHEET.Cells(1, 3).Value = lblQualidados.Caption
     XLO_XLSHEET.Range("C1:Q1").Font.Size = 22
     XLO_XLSHEET.Range("C1:Q1").Font.Bold = True
     XLO_XLSHEET.Range("C1:Q1").MergeCells = True
     
+    '
     ' - Título do relatório/planilha
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     XLO_XLSHEET.Cells(2, 3).Value = lblTitulo.Caption
     XLO_XLSHEET.Range("C2:Q2").Font.Size = 16
     XLO_XLSHEET.Range("C2:Q2").Font.Bold = True
     XLO_XLSHEET.Range("C2:Q2").MergeCells = True
     
+    '
     ' - Filtros do relatório/planilha
-    ' -----------------------------------------------------------
-    XLO_XLSHEET.Cells(3, 3).Value = lblFiltro01.Caption
+    ' -------------------------------------------------------------------------
+    XLO_XLSHEET.Cells(3, 3).Value = XLT_FILTRO_01        'lblFiltro01.Caption
     XLO_XLSHEET.Range("C3:Q3").Font.Size = 10
     XLO_XLSHEET.Range("C3:Q3").MergeCells = True
     
-    XLO_XLSHEET.Cells(4, 3).Value = lblFiltro02.Caption
+    XLO_XLSHEET.Cells(4, 3).Value = XLT_FILTRO_02        'lblFiltro02.Caption
     XLO_XLSHEET.Range("C4:Q4").Font.Size = 10
     XLO_XLSHEET.Range("C4:Q4").MergeCells = True
     
-    XLO_XLSHEET.Cells(5, 3).Value = lblFiltro03.Caption
+    XLO_XLSHEET.Cells(5, 3).Value = XLT_FILTRO_03        'lblFiltro03.Caption
     XLO_XLSHEET.Range("C5:Q5").Font.Size = 10
     XLO_XLSHEET.Range("C5:Q5").MergeCells = True
 
-    XLO_XLSHEET.Cells(6, 3).Value = lblFiltro04.Caption
+    XLO_XLSHEET.Cells(6, 3).Value = XLT_FILTRO_04        'lblFiltro04.Caption
     XLO_XLSHEET.Range("C6:Q6").Font.Size = 10
     XLO_XLSHEET.Range("C6:Q6").MergeCells = True
             
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     ' - Corpo do relatório/planilha, preenchimento das células da
     '   planilha, utilizando XLO_RECORDSET (ADODB.Recordset)
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     
     XLO_RECORDSET.MoveFirst                                         ' - Posiciona no primeiro registro do recordset
     row = 8
     
+    '
+    ' - Percorre todas as linhas (registros) do Recordset
+    ' -------------------------------------------------------------------------
     While Not XLO_RECORDSET.EOF
     
         row = row + 1
-        col = 0
+        Col = 0
         
+        '
+        ' - Percorre todas as colunas (campos) do registro
+        ' ---------------------------------------------------------------------
         For Each XLO_FIELD In XLO_RECORDSET.Fields
         
-            col = col + 1
+            Col = Col + 1
             
-            Label = labels(col) & row
-            
-'            Debug.Print Label & " - " & XLO_FIELD.Type & " : " & XLO_FIELD.name & " : " & XLO_FIELD.Value
+            Label = labels(Col) & row
             
             If row = 9 Then
-                XLO_XLSHEET.Cells(8, col).Value = XLO_FIELD.name    ' - Insere o cabeçalho da coluna
+                XLO_XLSHEET.Cells(8, Col).Value = XLO_FIELD.name    ' - Insere o cabeçalho da coluna
             End If
 
             XLO_FIELD_VALUE = XLO_FIELD.Value                       ' - Utiliza variável auxiliar para evitar alteração no resultset/recordset
@@ -458,8 +526,9 @@ Private Sub CmdExportar_Click()
                 XLO_FIELD_VALUE = ""
             End If
             
+            '
             ' - Trata formatação das células, conforme tipo de campo
-            ' --------------------------------------------------------
+            ' -----------------------------------------------------------------
             Select Case XLO_FIELD.Type
             
                 Case 0
@@ -506,28 +575,30 @@ Private Sub CmdExportar_Click()
 
             End Select
                         
-            XLO_XLSHEET.Cells(row, col).Value = XLO_FIELD_VALUE
+            XLO_XLSHEET.Cells(row, Col).Value = XLO_FIELD_VALUE
             
         Next
 
-        XLO_RECORDSET.MoveNext                                      ' - Posiciona no próximo registro do recordset
+        XLO_RECORDSET.MoveNext                                              ' - Posiciona no próximo registro do recordset
     
     Wend
     
-    ' -----------------------------------------------------------
+    XLO_XLSHEET.Range("A:" & labels(UBound(labels))).Columns.AutoFit        ' - Corrige automaticamente o tamanho das colunas preenchidas
+    
+    ' -------------------------------------------------------------------------
     ' - Finalização da operação, com o fechamento da planilha
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     
-    XLO_XLSHEET.Range("A:" & labels(UBound(labels))).Columns.AutoFit    ' - Corrige automaticamente o tamanho das colunas preenchidas
-    
+    '
     ' - Salva a planilha e libera o Excel
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     XLO_XLBOOK.SaveAs DlgSalvar.FileName
-    XLO_XLBOOK.Close True                              ' - SaveChanges:=False
+    XLO_XLBOOK.Close True
     XLO_XLAPP.Application.Quit
     
+    '
     ' - Libera o espaço de memória utilizado na interface
-    ' -----------------------------------------------------------
+    ' -------------------------------------------------------------------------
     Set XLO_XLSHEET = Nothing
     Set XLO_XLBOOK = Nothing
     Set XLO_XLAPP = Nothing
@@ -542,3 +613,24 @@ Private Sub CmdExportar_Click()
 
 End Sub
 
+Private Sub Form_Load()
+
+    '
+    ' - Ajustar a Tela à resolução do monitor
+    ' -------------------------------------------------------------------------
+    Me.Top = 0
+    Me.Height = Resolucaoy - 1000
+    Me.Width = ResolucaoX - 60
+    Me.Left = 5
+    Me.TDBGrid1.Top = 2460
+    Me.TDBGrid1.Left = 240
+    Me.TDBGrid1.Width = Me.Width - 400
+    Me.TDBGrid1.Height = Me.Height - Me.TDBGrid1.Top - Me.CmdExportar.Height - 100
+    Me.CmdExportar.Top = Me.Height - Me.CmdExportar.Height + 50
+    Me.CmdExportar.Left = 240 + (Me.TDBGrid1.Width - Me.CmdExportar.Width - Me.CmdCancelar.Width - 100) / 2
+    Me.CmdCancelar.Top = Me.Height - Me.CmdCancelar.Height + 50
+    Me.CmdCancelar.Left = Me.CmdExportar.Left + Me.CmdExportar.Width + 100
+    
+    Me.WindowState = vbMaximized
+    
+End Sub
