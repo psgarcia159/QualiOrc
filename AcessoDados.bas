@@ -1,5 +1,5 @@
 Attribute VB_Name = "AcessoDados"
-Option Explicit
+    Option Explicit
 
 '*Definição de constantes para os tipos de recordset ou resultset a serem utilizados
 Global Const Dinamico = "Dinamico"
@@ -287,6 +287,12 @@ Public Function funAbreConexao(XLT_MSGERRO As String) As Boolean
     'PEGA O NOME DO BANCO
     GetPrivateProfileString "BancoDeDados", "NomeBanco", "", XLT_NOMEBANCO, 255, App.path + "\QualiAdmFin.INI"
     
+    'PEGA O USUARIO
+    GetPrivateProfileString "BancoDeDados", "Usuario", "", XLT_USUARIO, 255, App.path + "\QualiAdmFin.INI"
+    
+    'PEGA A SENHA
+    GetPrivateProfileString "BancoDeDados", "Senha", "", XLT_SENHA, 255, App.path + "\QualiAdmFin.INI"
+    
     'PEGA MÁSCARA DO CÓDIGO REDUZIDO
     GetPrivateProfileString "BancoDeDados", "MskCodReduzido", "", XGT_MSKCODREDUZIDO, 255, App.path + "\QualiAdmFin.INI"
     
@@ -315,7 +321,7 @@ Public Function funAbreConexao(XLT_MSGERRO As String) As Boolean
         Conexao.Provider = "sqloledb"
         XGT_SQL = "Data Source=" & FunStrArqIni(XLT_STRINGCONEXAO) & _
                 ";Persist Security Info=True;Initial Catalog=" & FunStrArqIni(XLT_NOMEBANCO) & _
-                ";User Id=qualiadmfin;Password=qd; "
+                ";User Id=" & FunStrArqIni(XLT_USUARIO) & ";Password=" & FunStrArqIni(XLT_SENHA) & "; "
         Conexao.CommandTimeout = 1200
         Conexao.Open XGT_SQL
 
@@ -354,6 +360,12 @@ Public Function funAbreConexaoRelatorio() As Boolean
     'PEGA O NOME DO BANCO
     GetPrivateProfileString "BancoDeDados", "NomeBanco", "", XLT_NOMEBANCO, 255, App.path + "\QualiAdmFin.INI"
     
+    'PEGA O USUARIO
+    GetPrivateProfileString "BancoDeDados", "Usuario", "", XLT_USUARIO, 255, App.path + "\QualiAdmFin.INI"
+    
+    'PEGA A SENHA
+    GetPrivateProfileString "BancoDeDados", "Senha", "", XLT_SENHA, 255, App.path + "\QualiAdmFin.INI"
+    
     Select Case Val(XLT_TIPOBANCO)
         Case 1
             NomeSgbd = "Access"
@@ -368,7 +380,7 @@ Public Function funAbreConexaoRelatorio() As Boolean
             ConexaoRelatorio.CursorLocation = adUseClient
             XGT_SQL = "Data Source=" & FunStrArqIni(XLT_STRINGCONEXAO) & _
                       ";Persist Security Info=True;Initial Catalog=" & FunStrArqIni(XLT_NOMEBANCO) & _
-                      ";User Id=qualiadmfin;Password=qd;OLE DB Services = -2; "
+                      ";User Id=" & FunStrArqIni(XLT_USUARIO) & ";Password=" & FunStrArqIni(XLT_SENHA) & ";OLE DB Services = -2; "
             ConexaoRelatorio.Open XGT_SQL
     End Select
     Screen.MousePointer = vbDefault

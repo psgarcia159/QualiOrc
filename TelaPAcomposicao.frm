@@ -20,9 +20,9 @@ Begin VB.Form TelaPAcomposicao
       TabIndex        =   17
       Top             =   1230
       Visible         =   0   'False
-      Width           =   8745
+      Width           =   8985
       _Version        =   65536
-      _ExtentX        =   15425
+      _ExtentX        =   15849
       _ExtentY        =   4710
       _StockProps     =   15
       Caption         =   " Cadastro de Item"
@@ -494,9 +494,9 @@ Begin VB.Form TelaPAcomposicao
       Left            =   0
       TabIndex        =   8
       Top             =   4140
-      Width           =   8910
+      Width           =   10215
       _Version        =   65536
-      _ExtentX        =   15716
+      _ExtentX        =   18018
       _ExtentY        =   635
       _StockProps     =   15
       BackColor       =   12632256
@@ -510,6 +510,23 @@ Begin VB.Form TelaPAcomposicao
          Strikethrough   =   0   'False
       EndProperty
       BevelOuter      =   0
+      Begin VB.CommandButton CmdOperacoes 
+         Caption         =   "Ope&rações"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   7920
+         TabIndex        =   28
+         Top             =   0
+         Width           =   1095
+      End
       Begin VB.CommandButton cmdVinculos 
          Caption         =   "&Vínculos"
          BeginProperty Font 
@@ -521,11 +538,11 @@ Begin VB.Form TelaPAcomposicao
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   330
-         Left            =   3330
+         Height          =   375
+         Left            =   3490
          TabIndex        =   3
-         Top             =   15
-         Width           =   1185
+         Top             =   0
+         Width           =   1080
       End
       Begin VB.CommandButton CmdSair 
          Caption         =   "&Sair"
@@ -538,11 +555,11 @@ Begin VB.Form TelaPAcomposicao
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   330
-         Left            =   7860
+         Height          =   375
+         Left            =   9060
          TabIndex        =   7
-         Top             =   15
-         Width           =   1020
+         Top             =   0
+         Width           =   1095
       End
       Begin VB.CommandButton CmdImprimir 
          Caption         =   "Im&primir"
@@ -555,11 +572,11 @@ Begin VB.Form TelaPAcomposicao
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   330
-         Left            =   6765
+         Height          =   375
+         Left            =   6780
          TabIndex        =   6
-         Top             =   15
-         Width           =   1020
+         Top             =   0
+         Width           =   1095
       End
       Begin VB.CommandButton CmdOrdem 
          Caption         =   "&Ordem"
@@ -572,11 +589,11 @@ Begin VB.Form TelaPAcomposicao
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   330
-         Left            =   5675
+         Height          =   375
+         Left            =   5640
          TabIndex        =   5
-         Top             =   15
-         Width           =   1020
+         Top             =   0
+         Width           =   1095
       End
       Begin VB.CommandButton Botao_Fil 
          Caption         =   "Se&leções"
@@ -589,11 +606,11 @@ Begin VB.Form TelaPAcomposicao
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   330
-         Left            =   4585
+         Height          =   375
+         Left            =   4620
          TabIndex        =   4
-         Top             =   15
-         Width           =   1020
+         Top             =   0
+         Width           =   975
       End
       Begin VB.CommandButton CmdExcluir 
          Caption         =   "&Excluir"
@@ -606,11 +623,11 @@ Begin VB.Form TelaPAcomposicao
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   330
-         Left            =   2240
+         Height          =   375
+         Left            =   2360
          TabIndex        =   2
-         Top             =   15
-         Width           =   1020
+         Top             =   0
+         Width           =   1095
       End
       Begin VB.CommandButton CmdInserir 
          BackColor       =   &H00000000&
@@ -624,11 +641,11 @@ Begin VB.Form TelaPAcomposicao
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   330
-         Left            =   60
+         Height          =   375
+         Left            =   80
          TabIndex        =   0
-         Top             =   15
-         Width           =   1020
+         Top             =   0
+         Width           =   1095
       End
       Begin VB.CommandButton CmdAlterar 
          BackColor       =   &H00000000&
@@ -642,11 +659,11 @@ Begin VB.Form TelaPAcomposicao
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   330
-         Left            =   1150
+         Height          =   375
+         Left            =   1210
          TabIndex        =   1
-         Top             =   15
-         Width           =   1020
+         Top             =   0
+         Width           =   1095
       End
    End
    Begin VB.Label lblLocalizar 
@@ -766,11 +783,12 @@ Private Sub subHabilitaBotoes()
     CmdInserir.Enabled = True
     CmdAlterar.Enabled = True
     CmdExcluir.Enabled = True
+    CmdOperacoes.Enabled = True
     CmdSair.Enabled = True
     CmdImprimir.Enabled = True
     CmdOrdem.Enabled = True
     cmdVinculos.Enabled = True
-
+    
     'Verifica se tem Filtro Ativo
     If ContFil = 0 Then
        Botao_Fil.Enabled = False
@@ -819,28 +837,28 @@ Private Sub Botao_Fil_Click()
     TDBGrid1.SetFocus
 End Sub
 
-Private Sub Botao_Fil_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Botao_Fil_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Mostra os filtros ativos da tabela"
 End Sub
 
 Private Sub cboLocalizar_Click(Area As Integer)
     If Area = 2 Then
-        Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+        Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
     End If
 
 End Sub
 
 Private Sub cboLocalizar_KeyUp(KeyCode As Integer, Shift As Integer)
     If cboLocalizar.BoundText <> "" Then
-        Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+        Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
     End If
 
 End Sub
 
 
-Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If cboLocalizar.BoundText <> "" Then
-        Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+        Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
     End If
 
 End Sub
@@ -1018,7 +1036,7 @@ Private Sub CmdConfirmar_Click()
     'Adodc1.Refresh TestesubrecarregadadosNV
     If PanTipo.Tag <> "I" Then
         cboLocalizar.BoundText = PanTipo.Tag
-        Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+        Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
     End If
     TDBGrid1.Enabled = True
     TDBGrid1.SetFocus
@@ -1130,7 +1148,7 @@ Private Sub CmdImprimir_Click()
 '    TelaPAcomposicao.MousePointer = vbDefault
 End Sub
 
-Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Imprime os dados da tabela"
 End Sub
 
@@ -1142,7 +1160,7 @@ Private Sub CmdSair_Click()
     Unload Me
 End Sub
 
-Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Retorna à tela principal"
 End Sub
 Private Sub CmdOrdem_Click()
@@ -1163,7 +1181,7 @@ Private Sub CmdOrdem_Click()
     
 End Sub
 
-Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Ordena os registros atuais da tabela"
 End Sub
 
@@ -1232,7 +1250,7 @@ RotuloErro:
    Houve_Erro = True
    Resume Next
 End Sub
-Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If CmdInserir.Caption = "&Gravar" Then
        MdiPrincipal.BarraStatus.Panels(1).Text = "Cancela as novas informações"
     Else
@@ -1265,7 +1283,7 @@ Private Sub CmdInserir_Click()
     TelaPAcomposicao.MousePointer = vbDefault
 End Sub
 
-Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If CmdInserir.Caption = "&Gravar" Then
        MdiPrincipal.BarraStatus.Panels(1).Text = "Grava na tabela as novas informações"
     Else
@@ -1281,9 +1299,18 @@ Private Sub cmdVinculos_Click()
     TelaPAvinculos.Show
 End Sub
 
-
-
-
+Private Sub CmdOperacoes_Click()
+    Dim campoSintetico As String
+    campoSintetico = Adodc1.Recordset.Fields("itpd_tx_tipo")
+    ' ***************** Permitido apenas para contas sinteticas ********************
+    If campoSintetico = "S" Then
+        TelaPOperacoes.TxtTituloCodigo.Text = Adodc1.Recordset.Fields("itpd_cd_estruturado")
+        TelaPOperacoes.TxtTituloDescricao = Adodc1.Recordset.Fields("itpd_tx_descricao")
+        TelaPOperacoes.SubEnviaCodigo Adodc1.Recordset.Fields("itpd_cd_estruturado"), Adodc1.Recordset.Fields("itpd_cd_item")
+    Else
+        MsgBox "Apenas contas Sintéticas podem efetuar operações", vbCritical + vbOKOnly, "Atenção"
+    End If
+End Sub
 
 Private Sub TDBGrid1_DblClick()
     If Adodc1.Recordset.RecordCount <> 0 Then
@@ -1291,12 +1318,13 @@ Private Sub TDBGrid1_DblClick()
     End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    
     cboLocalizar.Text = ""
     If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaPAcomposicao
         subTelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, x
+        FunExecutaFiltro Adodc1, Formulario, X
         subTelaValoresGlobais "G"
     End If
     
@@ -1328,7 +1356,7 @@ Private Sub Form_Load()
     subManutencaoJanelasAtivas "I", "TelaPAcomposicao"
     'Associa um banco de dados à tabela Descontos e Acréscimos
     subCarregaDadosNV Adodc1, "", "itpd_cd_estruturado", "", "SELECT * FROM ConsORCItensPlanoAlternativo WHERE pldi_cd_codigo = " & Str(TelaPAlternativos.Adodc1.Recordset.Fields("pldi_cd_codigo"))
-
+    '                 Objeto tabAtiva ordem       Campos obrigatorios Filtro original
   
     subHabilitaBotoes
     
@@ -1340,6 +1368,7 @@ Private Sub Form_Load()
     If FunTabelaVazia(Adodc1) Then
        CmdAlterar.Enabled = False
        CmdExcluir.Enabled = False
+       CmdOperacoes.Enabled = False
        CmdImprimir.Enabled = False
        CmdOrdem.Enabled = False
        cmdVinculos.Enabled = False

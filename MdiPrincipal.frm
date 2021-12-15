@@ -225,6 +225,7 @@ Begin VB.MDIForm MdiPrincipal
          BeginProperty Panel5 {0713E89F-850A-101B-AFC0-4210102A8DA7} 
             Style           =   2
             Alignment       =   1
+            Enabled         =   0   'False
             Object.Width           =   882
             MinWidth        =   882
             TextSave        =   "NUM"
@@ -382,6 +383,9 @@ Begin VB.MDIForm MdiPrincipal
       Begin VB.Menu MnuCotacoes 
          Caption         =   "Co&tações"
       End
+      Begin VB.Menu MnuSaldos 
+         Caption         =   "&Saldo Plano Alternativo"
+      End
    End
    Begin VB.Menu MnuRel 
       Caption         =   "Consultas/&Relatórios"
@@ -414,6 +418,9 @@ Begin VB.MDIForm MdiPrincipal
       End
       Begin VB.Menu MnuRealizadoPlanoAlternativo 
          Caption         =   "&Orçado X Realizado (Plano Alternativo)"
+      End
+      Begin VB.Menu MnuOrcadoRealizadoTendencia 
+         Caption         =   "Orçado X Realizado X Tendência (Excel)"
       End
       Begin VB.Menu MnuRelPlanosAlternativos 
          Caption         =   "&Planos Alternativos"
@@ -725,6 +732,12 @@ Private Sub MnuIndexadores_Click()
     End If
 End Sub
 
+Private Sub MnuOrcadoRealizadoTendencia_Click()
+    'Inclusão da rotina de segurança em 15/11/2021 - Paulo S. Garcia
+    If Not FunVerifica_Permissao("FrmRelOrcadoRealizadoTendencia", "1") Then Exit Sub
+    FrmRelOrcadoRealizadoTendencia.Show
+End Sub
+
 Private Sub MnuOrcamento_Click()
 'Inclusão da rotina de segurança em 19/08/08 - Patrícia
     MdiPrincipal.MousePointer = vbHourglass
@@ -827,4 +840,25 @@ Private Sub MnuRelPlanosAlternativos_Click()
      FrmRelPAAssociacao.SetFocus
   End If
   
+End Sub
+
+Private Sub MnuSaldos_Click()
+'    MdiPrincipal.MousePointer = vbHourglass
+'    TelaPDiversosSaldo.Show
+'    If FunLocalizaJanelasAtivas("TelaPDiversosSaldo") <> -1 Then
+'        TelaPDiversosSaldo.SetFocus
+'    End If
+'    MdiPrincipal.MousePointer = vbDefault
+    
+    If Not FunVerifica_Permissao("TelaPDiversosSaldo", "1") Then
+        Exit Sub
+    End If
+    MdiPrincipal.MousePointer = vbHourglass
+    TelaPDiversosSaldo.Show
+    If FunLocalizaJanelasAtivas("TelaPDiversosSaldo") <> -1 Then
+        TelaPDiversosSaldo.SetFocus
+    End If
+    MdiPrincipal.MousePointer = vbDefault
+    
+    
 End Sub

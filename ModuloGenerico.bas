@@ -13,7 +13,7 @@ Public Type OSVERSIONINFO
    szCSDVersion As String * 128
 End Type
  
-Public Function getVersion() As String
+Public Function GetVersion() As String
    Dim osinfo As OSVERSIONINFO
    Dim retvalue As Integer
 
@@ -28,33 +28,33 @@ Public Function getVersion() As String
     
         Select Case .dwMinorVersion
             Case 0
-                getVersion = "Windows 95"
+                GetVersion = "Windows 95"
             Case 10
-                getVersion = "Windows 98"
+                GetVersion = "Windows 98"
             Case 90
-                getVersion = "Windows Millennium"
+                GetVersion = "Windows Millennium"
         End Select
 
     Case 2
         Select Case .dwMajorVersion
             Case 3
-                getVersion = "Windows NT 3.51"
+                GetVersion = "Windows NT 3.51"
             Case 4
-                getVersion = "Windows NT 4.0"
+                GetVersion = "Windows NT 4.0"
             Case 5
                 If .dwMinorVersion = 0 Then
-                    getVersion = "Windows 2000"
+                    GetVersion = "Windows 2000"
                 Else
-                    getVersion = "Windows XP"
+                    GetVersion = "Windows XP"
                 End If
             Case 6
                
-               getVersion = "Windows 7"
+               GetVersion = "Windows 7"
                
         End Select
 
     Case Else
-       getVersion = "Failed"
+       GetVersion = "Failed"
 End Select
  
    End With
@@ -330,7 +330,19 @@ Sub subAjustaTelaLoc()
     Formulario.PanBotoes.Top = Formulario.TDBGrid1.Top + Formulario.TDBGrid1.Height + Formulario.cboLocalizar.Height + 100
     Formulario.PanBotoes.Left = 75 + (Formulario.TDBGrid1.Width - Formulario.PanBotoes.Width) / 2
 End Sub
-
+''Ajustar a Tela à resolução do monitor
+'Sub SubAjustaTelaSaldo()
+'    Formulario.Top = 0
+'    Formulario.Height = Resolucaoy - 1380
+'    Formulario.Width = ResolucaoX - 60
+'    Formulario.Left = 5
+'    Formulario.TDBGrid1.Top = 20
+'    Formulario.TDBGrid1.Left = 75
+'    Formulario.TDBGrid1.Width = Formulario.Width - 300
+'    Formulario.TDBGrid1.Height = Formulario.Height - Formulario.TDBGrid1.Top - Formulario.PanBotoes.Height - 100
+'    Formulario.PanBotoes.Top = Formulario.TDBGrid1.Top + Formulario.TDBGrid1.Height + 50
+'    Formulario.PanBotoes.Left = 75 + (Formulario.TDBGrid1.Width - Formulario.PanBotoes.Width) / 2
+'End Sub
 'Ajustar a Tela à resolução do monitor
 Sub SubAjustaTela()
     Formulario.Top = 0
@@ -377,41 +389,41 @@ End Sub
 ' Verifica a quantidade de registros no recordset de ControleDados
 ' e atribui ao painel na barra de status do MdiPrincipal.
 Public Sub subContaReg(ControleDados As Object)
-   Dim cont As Integer
+   Dim Cont As Integer
     
-   cont = 0
+   Cont = 0
    If Not ControleDados.Recordset.EOF Then
       ControleDados.Recordset.MoveLast
-      cont = ControleDados.Recordset.RecordCount
+      Cont = ControleDados.Recordset.RecordCount
       ControleDados.Recordset.MoveFirst
    End If
    
-   MdiPrincipal.BarraStatus.Panels(3).Text = Str(cont) + "/" + Str(Quantid)
+   MdiPrincipal.BarraStatus.Panels(3).Text = Str(Cont) + "/" + Str(Quantid)
    
 End Sub
 
 'efetua copiar de registro
 Public Sub subCopiaRegistro(ControleDados As Object, Registro() As Variant)
-    Dim cont As Integer
+    Dim Cont As Integer
     Dim Max As Integer
     
     If TipoAcesso = "Dao" Then
         Max = ControleDados.Recordset.Fields.Count
         ControleDados.Recordset.Edit
-        For cont = 0 To Max - 1
-            Registro(cont) = ControleDados.Recordset.Fields.Item(cont)
-        Next cont
+        For Cont = 0 To Max - 1
+            Registro(Cont) = ControleDados.Recordset.Fields.Item(Cont)
+        Next Cont
         ControleDados.Recordset.Update
     Else
         Max = ControleDados.Recordset.rdoColumns.Count
-        For cont = 0 To Max - 1
-            Registro(cont) = ControleDados.Resultset.rdoColumns.Item(cont)
-        Next cont
+        For Cont = 0 To Max - 1
+            Registro(Cont) = ControleDados.Resultset.rdoColumns.Item(Cont)
+        Next Cont
         ControleDados.Resultset.Update
     End If
 End Sub
 
-Public Sub subGuardaUltimo(CampoChave As String, valor As Long)
+Public Sub subGuardaUltimo(CampoChave As String, Valor As Long)
 
     ' Aramazena o valor obtido em funPegaUltimo
 
@@ -427,7 +439,7 @@ Public Sub subGuardaUltimo(CampoChave As String, valor As Long)
        If IsNull(getQRecordsetFields(tb_ultimos, CampoChave)) Then
           letQRecordsetFields(tb_ultimos, CampoChave) = 1
        Else
-          letQRecordsetFields(tb_ultimos, CampoChave) = valor
+          letQRecordsetFields(tb_ultimos, CampoChave) = Valor
        End If
     End If
     
@@ -439,21 +451,21 @@ Public Sub subGuardaUltimo(CampoChave As String, valor As Long)
 End Sub
 
 Public Sub subRestauraRegistro(ControleDados As Object, Registro() As Variant)
-    Dim cont As Integer
+    Dim Cont As Integer
     Dim Max As Integer
     
     If TipoAcesso = "Dao" Then
         Max = ControleDados.Recordset.Fields.Count
         ControleDados.Recordset.Edit
-        For cont = 0 To Max - 1
-            ControleDados.Recordset.Fields.Item(cont) = Registro(cont)
-        Next cont
+        For Cont = 0 To Max - 1
+            ControleDados.Recordset.Fields.Item(Cont) = Registro(Cont)
+        Next Cont
         ControleDados.Recordset.Update
     Else
         Max = ControleDados.Resultset.rdoColumns.Count
-        For cont = 0 To Max - 1
-            ControleDados.Resultset.rdoColumns.Item(cont) = Registro(cont)
-        Next cont
+        For Cont = 0 To Max - 1
+            ControleDados.Resultset.rdoColumns.Item(Cont) = Registro(Cont)
+        Next Cont
         ControleDados.Resultset.Update
     End If
 

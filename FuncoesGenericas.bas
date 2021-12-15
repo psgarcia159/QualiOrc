@@ -144,7 +144,7 @@ Function FunExecutaFiltroUnbound(VetorCampos As Variant, Vetor As XArray, Grid A
     CurCol = XForm.TDBGrid1.ColContaining(Posicaox)   'A variável "curcol" contém o numero da coluna clicada
     
     If CurCol >= 0 Then 'Corresponde a um campo qualquer da tabela
-       XForm.TDBGrid1.Col = CurCol
+       XForm.TDBGrid1.col = CurCol
        
        If XForm.TDBGrid1.Columns(CurCol).HeadFont.Italic Then
           MsgBox "Campo já se encontra filtrado", 32, "ERRO"
@@ -663,7 +663,7 @@ Function FunExecutaFiltro(ControleDados As Object, XForm As Form, Posicaox As Si
     
     'Corresponde a um campo qualquer da tabela
     If CurCol >= 0 Then
-       XForm.TDBGrid1.Col = CurCol
+       XForm.TDBGrid1.col = CurCol
        
        If XForm.TDBGrid1.Columns(CurCol).HeadFont.Italic Then
           MsgBox "Campo já se encontra filtrado", 32, "ERRO"
@@ -881,62 +881,62 @@ Function FunNuloData2(Texto As Variant, Banco As String) As String
 End Function
 
 'verificação de plano de contas
-Function FunVerificaContaAnt(valor As String) As String
+Function FunVerificaContaAnt(Valor As String) As String
 
-    Dim Cont As Integer
+    Dim cont As Integer
     Dim Tam As Integer
     Dim resultado As String
     Dim achei As Boolean
     
-    Cont = 1
-    Tam = Len(valor)
-    resultado = valor
+    cont = 1
+    Tam = Len(Valor)
+    resultado = Valor
     achei = False
        
     'Verificar se o código só possui um nivel
-    While Cont < Tam
-        If Mid(resultado, Cont, 1) = "." Then
+    While cont < Tam
+        If Mid(resultado, cont, 1) = "." Then
             achei = True
-            Cont = Tam
+            cont = Tam
         End If
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
     If Not achei Then
         FunVerificaContaAnt = ""
         Exit Function
     End If
     
-    Cont = 1
-    Tam = Len(valor)
-    resultado = valor
+    cont = 1
+    Tam = Len(Valor)
+    resultado = Valor
     achei = False
     
     'Verificar se o código cadastro é o 1º nível
-    While Cont < Tam
-        If Mid(resultado, Cont, 1) = "." Then
+    While cont < Tam
+        If Mid(resultado, cont, 1) = "." Then
             achei = True
-        ElseIf Not IsNumeric(Mid(resultado, Cont, 1)) And achei Then
+        ElseIf Not IsNumeric(Mid(resultado, cont, 1)) And achei Then
             FunVerificaContaAnt = ""
             Exit Function
-        ElseIf IsNumeric(Mid(resultado, Cont, 1)) And achei Then
-            Cont = Tam
+        ElseIf IsNumeric(Mid(resultado, cont, 1)) And achei Then
+            cont = Tam
         End If
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
        
-    Cont = 1
-    Tam = Len(valor)
-    resultado = valor
+    cont = 1
+    Tam = Len(Valor)
+    resultado = Valor
     achei = False
 
     'Verificar se o último caracter é um valor ou um espaço
-    If (Right(valor, Tam)) = "" Then
-        While Tam > Cont
+    If (Right(Valor, Tam)) = "" Then
+        While Tam > cont
             If Mid(resultado, Tam, 1) = "." Then
                 If Not achei Then
                     Tam = Tam - 1
                 Else
-                    Tam = Cont
+                    Tam = cont
                 End If
             Else
                 Mid(resultado, Tam, 1) = " "
@@ -945,12 +945,12 @@ Function FunVerificaContaAnt(valor As String) As String
             End If
         Wend
     Else
-        While Tam > Cont
+        While Tam > cont
             If Mid(resultado, Tam, 1) = "." Then
                 If Not achei Then
                     Tam = Tam - 1
                 Else
-                    Tam = Cont
+                    Tam = cont
                 End If
             ElseIf Mid(resultado, Tam, 1) = " " Then
                 Tam = Tam - 1
@@ -1026,7 +1026,7 @@ End Function
 
 Function FunPegaGuardaUltimo(Tipo As String) As Double
     Dim ResUltimoDoc As ADODB.Recordset
-    Dim Cont As Integer
+    Dim cont As Integer
     
     SubQOpenRecordset ResUltimoDoc, "SELECT * FROM Ultimos", Dinamico
     
@@ -1256,20 +1256,20 @@ End Function
 
 'Transforma a vígula que separa as casas decimais em ponto
 Function funTransfVirgPonto(XLS_VALOR As Single) As String
-    Dim Cont As Integer
+    Dim cont As Integer
     Dim saldo As String
     Dim resultado As String
     
     saldo = CStr(XLS_VALOR)
-    Cont = 1
+    cont = 1
     
-    While (Cont <= Len(Trim$(saldo)))
-        If Mid(saldo, Cont, 1) = "," Then
+    While (cont <= Len(Trim$(saldo)))
+        If Mid(saldo, cont, 1) = "," Then
             resultado = resultado + "."
         Else
-            resultado = resultado + Mid$(saldo, Cont, 1)
+            resultado = resultado + Mid$(saldo, cont, 1)
         End If
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
     funTransfVirgPonto = resultado
 End Function
@@ -1349,14 +1349,14 @@ End Function
 'o retorno desta função é a String tratada
 Function funTiraAcento(XLT_TEXTO As String, XLT_UPCASE As Boolean) As String
   
-  Dim Cont As Long
+  Dim cont As Long
   Dim XLT_Result As String
   Dim XLT_LETRA As String
   Dim XLL_ASCIILETRA As Long
   
-  Cont = 1
-  While (Cont <= Len(XLT_TEXTO))
-    XLT_LETRA = (Mid(XLT_TEXTO, Cont, 1))
+  cont = 1
+  While (cont <= Len(XLT_TEXTO))
+    XLT_LETRA = (Mid(XLT_TEXTO, cont, 1))
     XLL_ASCIILETRA = Asc(XLT_LETRA)
     If ((XLL_ASCIILETRA >= 224) And (XLL_ASCIILETRA <= 229)) _
     Or ((XLL_ASCIILETRA >= 192) And (XLL_ASCIILETRA <= 197)) Then
@@ -1406,7 +1406,7 @@ Function funTiraAcento(XLT_TEXTO As String, XLT_UPCASE As Boolean) As String
         End If
       End If
     End If
-    Cont = Cont + 1
+    cont = cont + 1
   Wend
   funTiraAcento = XLT_Result
 End Function
@@ -1598,59 +1598,139 @@ Sub subGravaLog(XLI_CODUSUARIO As Integer, XLT_ROTINA As String, XLT_ORDEMROTINA
 End Sub
 Function funTransfVirgPontoDouble(XLS_VALOR As Double) As String
 
-    Dim Cont As Integer
+    Dim cont As Integer
     Dim saldo As String
     Dim resultado As String
     
     saldo = CStr(XLS_VALOR)
-    Cont = 1
+    cont = 1
     
-    While (Cont <= Len(Trim$(saldo)))
-        If Mid(saldo, Cont, 1) = "," Then
+    While (cont <= Len(Trim$(saldo)))
+        If Mid(saldo, cont, 1) = "," Then
             resultado = resultado + "."
         Else
-            resultado = resultado + Mid$(saldo, Cont, 1)
+            resultado = resultado + Mid$(saldo, cont, 1)
         End If
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
     funTransfVirgPontoDouble = resultado
 End Function
 Function funTransfVirgPontoVariant(XLS_VALOR As Variant) As String
 
 
-    Dim Cont As Integer
+    Dim cont As Integer
     Dim saldo As String
     Dim resultado As String
     
     saldo = XLS_VALOR
-    Cont = 1
+    cont = 1
     
-    While (Cont <= Len(Trim$(saldo)))
-        If Mid(saldo, Cont, 1) = "," Then
+    While (cont <= Len(Trim$(saldo)))
+        If Mid(saldo, cont, 1) = "," Then
             resultado = resultado + "."
         Else
-            resultado = resultado + Mid$(saldo, Cont, 1)
+            resultado = resultado + Mid$(saldo, cont, 1)
         End If
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
     funTransfVirgPontoVariant = resultado
 End Function
 
 Function funTransfPontoVirg(XLS_VALOR As String) As String
-    Dim Cont As Integer
+    Dim cont As Integer
     Dim saldo As String
     Dim resultado As String
     
     saldo = CStr(XLS_VALOR)
-    Cont = 1
+    cont = 1
     
-    While (Cont <= Len(Trim$(saldo)))
-        If Mid(saldo, Cont, 1) = "." Then
+    While (cont <= Len(Trim$(saldo)))
+        If Mid(saldo, cont, 1) = "." Then
             resultado = resultado + ","
         Else
-            resultado = resultado + Mid$(saldo, Cont, 1)
+            resultado = resultado + Mid$(saldo, cont, 1)
         End If
-        Cont = Cont + 1
+        cont = cont + 1
     Wend
     funTransfPontoVirg = resultado
 End Function
+
+'
+' - Função para devolver um array com os nomes (labels) das colunas de uma planilha Excel
+'   Uso:
+'           Dim labels() As String
+'           Dim i        As Integer
+'
+'           labels = funGetExcelColumnNames(123)
+'
+'           For i = LBound(labels) To UBound(labels)
+'               Debug.Print(labels(i))
+'           Next
+' ---------------------------------------------------------------------------------------
+Public Function funGetExcelColumnNames(QtColumns As Integer) As String()
+
+
+    Dim names()     As String
+    Dim name        As String
+    Dim pattern     As String
+    Dim qtde        As Integer
+    Dim i           As Integer
+    Dim j           As Integer
+    Dim k           As Integer
+    
+    qtde = QtColumns
+    
+    If QtColumns > 702 Then qtde = 702
+    If QtColumns < 1 Then qtde = 1
+    
+    ReDim names(1 To qtde)
+    
+    pattern = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    
+    k = 0
+    
+    For i = 0 To 26
+        
+        If k > qtde Then Exit For
+        
+        For j = 1 To 26
+        
+            k = k + 1
+            If k > qtde Then Exit For
+            
+            name = ""
+            If i > 0 Then name = Mid$(pattern, i, 1)
+        
+            name = name & Mid$(pattern, j, 1)
+            
+            names(k) = name
+            
+        Next
+        
+    Next
+    
+    funGetExcelColumnNames = names
+    
+End Function
+
+'
+' - Função para devolver o nome (label) de uma determinada coluna de uma planilha Excel
+'   Uso:
+'           Dim label    As String
+'
+'           label = funGetExcelColumnName(123)
+'
+'           Debug.Print(label)
+' ---------------------------------------------------------------------------------------
+Public Function funGetExcelColumnName(Index As Integer) As String
+
+
+    Dim names()     As String
+    Dim name        As String
+
+    names = funGetExcelColumnNames(Index)
+    
+    funGetExcelColumnName = names(UBound(names))
+        
+End Function
+
