@@ -1,11 +1,11 @@
-USE [admfin_qualidados_prod]
-GO
+-- USE [admfin_qualidados_prod]
+-- GO
 
-ALTER TABLE [dbo].[ItensPDiversos_Formula] DROP CONSTRAINT [ITDI_ITPF]
-GO
+-- ALTER TABLE [dbo].[ItensPDiversos_Formula] DROP CONSTRAINT [ITDI_ITPF]
+-- GO
 
 /****** Object:  Table [dbo].[ItensPDiversos_Formula]    Script Date: 25/10/2021 18:20:01 ******/
-DROP TABLE [dbo].[ItensPDiversos_Formula]
+DROP TABLE IF EXISTS [dbo].[ItensPDiversos_Formula]
 GO
 
 /****** Object:  Table [dbo].[ItensPDiversos_Formula]    Script Date: 25/10/2021 18:20:01 ******/

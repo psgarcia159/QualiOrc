@@ -1,5 +1,5 @@
-USE [admfin_qualidados_prod]
-GO
+-- USE [admfin_qualidados_prod]
+-- GO
 
 /****** Object:  UserDefinedFunction [dbo].[fcn_get_formula]    Script Date: 30/10/2021 19:45:20 ******/
 SET ANSI_NULLS ON

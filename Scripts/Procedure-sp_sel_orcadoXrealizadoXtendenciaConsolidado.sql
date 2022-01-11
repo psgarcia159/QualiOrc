@@ -1,5 +1,5 @@
-USE [admfin_qualidados_prod]
-GO
+-- USE [admfin_qualidados_prod]
+-- GO
 
 SET ANSI_NULLS ON
 GO

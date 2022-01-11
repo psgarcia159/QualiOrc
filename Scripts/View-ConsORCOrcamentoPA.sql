@@ -3,8 +3,8 @@
 -- [dbo].[PlanoContas], com a inclusão da coluna plco_tx_GerencialOficial para 
 -- tipificar contas contábeis como Gerenciais ou Oficiais
 ------------------------------------------------------------------------------------
-USE [admfin_qualidados_prod]
-GO
+-- USE [admfin_qualidados_prod]
+-- GO
 
 SET ANSI_NULLS ON
 GO

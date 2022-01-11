@@ -1,8 +1,5 @@
-USE [admfin_qualidados_prod]
-GO
-
-DROP PROCEDURE [dbo].[sp_get_formula]
-GO
+-- USE [admfin_qualidados_prod]
+-- GO
 
 /****** Object:  StoredProcedure [dbo].[sp_get_formula]    Script Date: 30/10/2021 19:45:20 ******/
 SET ANSI_NULLS ON
@@ -20,7 +17,7 @@ GO
 ------------------------------------------------------------------------------------------------------
 */
 
-CREATE PROCEDURE [dbo].[sp_get_formula]
+CREATE OR ALTER PROCEDURE [dbo].[sp_get_formula]
 (
 	@pldi_cd_codigo		INT
 )     
