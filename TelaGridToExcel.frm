@@ -322,13 +322,23 @@ Public Sub BuildGrid(SCRIPT As String, FILTRO_01 As String, FILTRO_02 As String,
     Set XLO_RECORDSET = ConexaoRelatorio.Execute(XLT_SQL)
     
     '
-    ' - Verifica se Recordset  tem conteúdo
+    ' - Verifica se Recordset tem conteúdo
     ' -------------------------------------------------------------------------
-    If XLO_RECORDSET.BOF Or XLO_RECORDSET.EOF Then
+    If XLO_RECORDSET.State <> 1 Then
 
         MsgBox "Não foram encontrados registros para mostrar", vbInformation, "INFORMAÇÃO"
 
         Unload Me
+        
+        Exit Sub
+
+    ElseIf XLO_RECORDSET.BOF Or XLO_RECORDSET.EOF Then
+
+        MsgBox "Não foram encontrados registros para mostrar", vbInformation, "INFORMAÇÃO"
+
+        Unload Me
+        
+        Exit Sub
 
     End If
 
