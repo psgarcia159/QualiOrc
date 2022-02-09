@@ -7,7 +7,7 @@ Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmRelOrcadoRealizado 
    BorderStyle     =   1  'Fixed Single
    Caption         =   "Orçado e Realizado"
-   ClientHeight    =   4725
+   ClientHeight    =   5685
    ClientLeft      =   45
    ClientTop       =   330
    ClientWidth     =   8655
@@ -23,9 +23,24 @@ Begin VB.Form FrmRelOrcadoRealizado
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   4725
+   ScaleHeight     =   5685
    ScaleWidth      =   8655
    StartUpPosition =   1  'CenterOwner
+   Begin VB.Frame Frame6 
+      Height          =   615
+      Left            =   60
+      TabIndex        =   28
+      Top             =   4320
+      Width           =   3255
+      Begin VB.CheckBox chkAtivoPassivo 
+         Caption         =   "Considerar Conta Ativo e Passivo"
+         Height          =   255
+         Left            =   240
+         TabIndex        =   29
+         Top             =   240
+         Width           =   2895
+      End
+   End
    Begin VB.Frame Frame5 
       Height          =   735
       Left            =   3420
@@ -138,7 +153,7 @@ Begin VB.Form FrmRelOrcadoRealizado
       Height          =   375
       Left            =   6100
       TabIndex        =   9
-      Top             =   4275
+      Top             =   4635
       Width           =   1215
    End
    Begin VB.CommandButton CmdCancelar 
@@ -146,7 +161,7 @@ Begin VB.Form FrmRelOrcadoRealizado
       Height          =   375
       Left            =   7380
       TabIndex        =   10
-      Top             =   4275
+      Top             =   4635
       Width           =   1215
    End
    Begin VB.Frame FraEscopo 
@@ -251,7 +266,7 @@ Begin VB.Form FrmRelOrcadoRealizado
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "MM/yyyy"
-         Format          =   116916227
+         Format          =   117964803
          CurrentDate     =   37610
       End
    End
@@ -376,7 +391,7 @@ Begin VB.Form FrmRelOrcadoRealizado
    Begin MSAdodcLib.Adodc DatPcr 
       Height          =   330
       Left            =   2280
-      Top             =   4920
+      Top             =   5160
       Visible         =   0   'False
       Width           =   2415
       _ExtentX        =   4260
@@ -423,7 +438,7 @@ Begin VB.Form FrmRelOrcadoRealizado
    Begin MSAdodcLib.Adodc DatMoedas 
       Height          =   330
       Left            =   120
-      Top             =   4920
+      Top             =   5160
       Visible         =   0   'False
       Width           =   2070
       _ExtentX        =   3651
@@ -470,7 +485,7 @@ Begin VB.Form FrmRelOrcadoRealizado
    Begin MSAdodcLib.Adodc DatPAlternativo 
       Height          =   330
       Left            =   4800
-      Top             =   4920
+      Top             =   5160
       Visible         =   0   'False
       Width           =   2415
       _ExtentX        =   4260
@@ -525,12 +540,12 @@ Option Explicit
 Private Sub CboPcr_Click(Area As Integer)
     'Henrique Lima - 01/04/09 - Ajustes na máscara
   If CboPcr.Text <> "" Then
-    MskPcr.Mask = ""
-    MskPcr.Text = ""
+    MskPCR.Mask = ""
+    MskPCR.Text = ""
 
     DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
-    MskPcr.Text = CboPcr.BoundText
-    MskPcr.Mask = Left(pPCRmascara, Len(CboPcr.BoundText))
+    MskPCR.Text = CboPcr.BoundText
+    MskPCR.Mask = Left(pPCRmascara, Len(CboPcr.BoundText))
     If ChkResultado.Value And OptContabil.Value And CboPcr.Text <> "" Then
         chkIncluirRateio.Enabled = True
     Else
@@ -762,9 +777,9 @@ End Sub
 
 Private Sub CmdLimpar2_Click()
   CboPcr.Text = ""
-  MskPcr.PromptInclude = False
-  MskPcr = ""
-  MskPcr.PromptInclude = True
+  MskPCR.PromptInclude = False
+  MskPCR = ""
+  MskPCR.PromptInclude = True
   
   chkIncluirRateio.Value = 0
   chkIncluirRateio.Enabled = False
@@ -883,31 +898,33 @@ Private Sub Form_Load()
     Else
         subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & "ORDER BY cere_cd_estruturado", Estatico
     End If
-  'subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
-  subConectarControleDadosNV DatPAlternativo, "SELECT * FROM PlanosDiversos WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY pldi_tx_descricao", Estatico
+    'subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
+    subConectarControleDadosNV DatPAlternativo, "SELECT * FROM PlanosDiversos WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY pldi_tx_descricao", Estatico
   
-  dtpPeriodo.Value = "12" & "/" & Format(Date, "YYYY")
-    chkIncluirRateio.Enabled = False
+    dtpPeriodo.Value = "12" & "/" & Format(Date, "YYYY")
+     chkIncluirRateio.Enabled = False
+    chkAtivoPassivo.Value = Checked
+    
 End Sub
 
 Private Sub MskPcr_GotFocus()
     'Henrique Lima - 01/04/09 - Ajustes na máscara
-    MskPcr.Mask = ""
+    MskPCR.Mask = ""
     If (Len(CboPcr.BoundText) <> 0) Then
-        MskPcr.Text = CboPcr.BoundText + Space(Len(pPCRmascara) - Len(CboPcr.BoundText))
+        MskPCR.Text = CboPcr.BoundText + Space(Len(pPCRmascara) - Len(CboPcr.BoundText))
     End If
 End Sub
 
 Private Sub MskPcr_LostFocus()
   'Henrique Lima - 20/04/09 - Ajustes na máscara
-  MskPcr.PromptInclude = False
-  If Trim(MskPcr.Text) <> "" Then
-    MskPcr.Mask = Left(pPCRmascara, Len(Trim(MskPcr.Text)) + 1)
-    MskPcr.PromptInclude = True
-    CboPcr.BoundText = Trim(MskPcr.Text)
+  MskPCR.PromptInclude = False
+  If Trim(MskPCR.Text) <> "" Then
+    MskPCR.Mask = Left(pPCRmascara, Len(Trim(MskPCR.Text)) + 1)
+    MskPCR.PromptInclude = True
+    CboPcr.BoundText = Trim(MskPCR.Text)
     If CboPcr.Text = "" Then
         MsgBox "Não existe item do Centro de Custo com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
-        If MskPcr.Visible = True Then MskPcr.SetFocus
+        If MskPCR.Visible = True Then MskPCR.SetFocus
     End If
     If ChkResultado.Value And OptContabil.Value And CboPcr.Text <> "" Then
         chkIncluirRateio.Enabled = True
@@ -921,7 +938,7 @@ Private Sub MskPcr_LostFocus()
     chkIncluirRateio.Value = 0
     chkIncluirRateio.Enabled = False
   End If
-  MskPcr.PromptInclude = True
+  MskPCR.PromptInclude = True
 End Sub
 
 Private Sub OptAlternativo_Click()
@@ -986,15 +1003,18 @@ Dim XLT_SQL_INSTABORCADO_ADM_MES As String
       XLT_CONSULTA_ORC = "ConsORCOrcamentoPAM"
   End If
   
-  XLT_SQL = ""
-  XLT_CONDICAOPC = "empr_cd_empresa = " & CStr(PCodEmpresa)
-  XLT_CONDICAOORC = XLT_CONSULTA_ORC & ".empr_cd_empresa = " & CStr(PCodEmpresa)
-  XLT_CONDICAOCUS = XLT_CONSULTA_CUS & ".empr_cd_empresa = " & CStr(PCodEmpresa)
-  XLT_CONDICAOORC_ACUM = XLT_CONSULTA_ORC & ".empr_cd_empresa = " & CStr(PCodEmpresa)
-  XLT_CONDICAOCUS_ACUM = XLT_CONSULTA_CUS & ".empr_cd_empresa = " & CStr(PCodEmpresa)
-  XLT_CONDICAOPCRc = " AND (" & XLT_CONSULTA_CUS & ".natu_cd_natureza = 3 OR " & XLT_CONSULTA_CUS & ".natu_cd_natureza = 4)"
-  XLT_CONDICAOPCRd = " AND (" & XLT_CONSULTA_CUS & ".natu_cd_natureza = 3 OR " & XLT_CONSULTA_CUS & ".natu_cd_natureza = 4)"
-
+    XLT_SQL = ""
+    XLT_CONDICAOPC = "empr_cd_empresa = " & CStr(PCodEmpresa)
+    XLT_CONDICAOORC = XLT_CONSULTA_ORC & ".empr_cd_empresa = " & CStr(PCodEmpresa)
+    XLT_CONDICAOCUS = XLT_CONSULTA_CUS & ".empr_cd_empresa = " & CStr(PCodEmpresa)
+    XLT_CONDICAOORC_ACUM = XLT_CONSULTA_ORC & ".empr_cd_empresa = " & CStr(PCodEmpresa)
+    XLT_CONDICAOCUS_ACUM = XLT_CONSULTA_CUS & ".empr_cd_empresa = " & CStr(PCodEmpresa)
+    If chkAtivoPassivo.Value = Unchecked Then
+      XLT_CONDICAOPCRc = " AND (" & XLT_CONSULTA_CUS & ".natu_cd_natureza = 3 OR " & XLT_CONSULTA_CUS & ".natu_cd_natureza = 4)"
+      XLT_CONDICAOPCRd = " AND (" & XLT_CONSULTA_CUS & ".natu_cd_natureza = 3 OR " & XLT_CONSULTA_CUS & ".natu_cd_natureza = 4)"
+    End If
+  
+  
   'Período
   XLT_CONDICAOORC = XLT_CONDICAOORC & " AND " & XLT_CONSULTA_ORC & ".orca_nr_mes = " & Month(dtpPeriodo.Value) & " AND " & XLT_CONSULTA_ORC & ".orca_nr_ano = " & Year(dtpPeriodo.Value)
   XLT_CONDICAOCUS = XLT_CONDICAOCUS & " AND " & XLT_CONSULTA_CUS & ".lanc_dt_data >= " & FunNuloData(dtpPeriodo.Value, NomeSgbd) & " AND " & XLT_CONSULTA_CUS & ".lanc_dt_data < " & FunNuloData(DateAdd("m", 1, dtpPeriodo.Value), NomeSgbd)
@@ -1399,8 +1419,8 @@ Dim XLT_SQL_INSTABORCADO_ADM_MES As String
   Dim XLD_VALORRATEADOACC As Double
  
   If chkIncluirRateio.Value = 1 Then
-    XLD_VALORRATEADO = (-1) * funRelRateio(MskPcr.Text)
-    XLD_VALORRATEADOACC = (-1) * funRelRateioAcumulado(MskPcr.Text)
+    XLD_VALORRATEADO = (-1) * funRelRateio(MskPCR.Text)
+    XLD_VALORRATEADOACC = (-1) * funRelRateioAcumulado(MskPCR.Text)
   End If
   
   

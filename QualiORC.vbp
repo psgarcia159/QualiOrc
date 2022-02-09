@@ -85,7 +85,6 @@ Form=FrmRelOrcadoRealizadoTendencia.frm
 Form=FrmRelOrcadoRealizadoTendenciaCons.frm
 Form=TelaGridToExcel.frm
 Form=TelaInclusaoSaldo.frm
-Form=TelaPadrao.frm
 Form=TelaPDiversosSaldo.frm
 Form=TelaSaldoPAlternativos.frm
 Form=FrmInclusaoSaldoPAlternativo.frm
