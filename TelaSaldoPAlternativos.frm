@@ -576,33 +576,36 @@ Private Sub subDesabilitaBotoes()
     CmdSair.Enabled = False
 End Sub
 
-Private Sub Botao_Fil_Click()
-    Dim Fil As Integer
-    subDesabilitaBotoes
-    
-    Set Formulario = TelaSaldoPAlternativos
-    subTelaValoresGlobais "P"
-    TelaFiltro.Show 1 'Mostra a tela de filtros no modo modal
-    subTelaValoresGlobais "G"
-
-    If Filtrou = True Then
-        Fil = ContFil
-        subContaReg Adodc1
-        'Adodc1.Refresh subrecarregadadosNVNV
-        subrecarregadadosNV Adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
-        ContFil = Fil
-    End If
-
-    subHabilitaBotoes
-    
-    If FunTabelaVazia(Adodc1) Then
-       CmdAlterar.Enabled = False
-       CmdExcluir.Enabled = False
-       CmdImprimir.Enabled = False
-    End If
-    
-    TDBGrid1.SetFocus
-End Sub
+'
+' Subrotina comentada por não ser utilizada no formulário atual
+'
+'Private Sub Botao_Fil_Click()
+'    Dim Fil As Integer
+'    subDesabilitaBotoes
+'
+'    Set Formulario = TelaSaldoPAlternativos
+'    subTelaValoresGlobais "P"
+'    TelaFiltro.Show 1 'Mostra a tela de filtros no modo modal
+'    subTelaValoresGlobais "G"
+'
+'    If Filtrou = True Then
+'        Fil = ContFil
+'        subContaReg Adodc1
+'        'Adodc1.Refresh subrecarregadadosNVNV
+'        subrecarregadadosNV Adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
+'        ContFil = Fil
+'    End If
+'
+'    subHabilitaBotoes
+'
+'    If FunTabelaVazia(Adodc1) Then
+'       CmdAlterar.Enabled = False
+'       CmdExcluir.Enabled = False
+'       CmdImprimir.Enabled = False
+'    End If
+'
+'    TDBGrid1.SetFocus
+'End Sub
 
 Private Sub Botao_Fil_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Mostra os filtros ativos da tabela"
@@ -787,6 +790,7 @@ End Sub
 Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Retorna à tela principal"
 End Sub
+
 Private Sub TDBGrid1_DblClick()
     If Adodc1.Recordset.RecordCount <> 0 Then
         CmdAlterar_Click

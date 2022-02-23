@@ -339,13 +339,18 @@ Private Sub CmdLimpar2_Click()
   
 End Sub
 
-Private Sub dtpInicio_LostFocus()
-    dtpInicio.Value = CDate("01/" + CStr(Month(dtpInicio.Value)) + "/" + CStr(Year(dtpInicio.Value)))
-End Sub
+'
+' Subrotinas comentadas por não serem utilizadas no formulário atual
+'
+'Private Sub dtpInicio_LostFocus()
+'    dtpInicio.Value = CDate("01/" + CStr(Month(dtpInicio.Value)) + "/" + CStr(Year(dtpInicio.Value)))
+'End Sub
+'
+'Private Sub dtpFim_LostFocus()
+'    dtpFim.Value = DateAdd("d", -1, DateAdd("m", 1, CDate("01/" + CStr(Month(dtpFim.Value)) + "/" + CStr(Year(dtpFim.Value)))))
+'End Sub
 
-Private Sub dtpFim_LostFocus()
-    dtpFim.Value = DateAdd("d", -1, DateAdd("m", 1, CDate("01/" + CStr(Month(dtpFim.Value)) + "/" + CStr(Year(dtpFim.Value)))))
-End Sub
+
 Private Sub TxtAno_KeyPress(KeyAscii As Integer)
     ' tratamento do conteudo do ano
     If (KeyAscii < 48 Or KeyAscii > 57) And KeyAscii <> 44 And KeyAscii <> 45 Then
