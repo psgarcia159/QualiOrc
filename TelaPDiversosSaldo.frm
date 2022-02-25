@@ -474,15 +474,20 @@ Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, X As Singl
 
 End Sub
 
-Private Sub CmdCancelar_Click()
-    If Not FunTabelaVazia(Adodc1) Then Adodc1.Recordset.CancelUpdate
-    PanBotoes.Enabled = True
-    PanTipo.Visible = False
-    subHabilitaBotoes
-    CmdConfirmar.Caption = "Confirmar"
-    TDBGrid1.Enabled = True
-    TDBGrid1.SetFocus
-End Sub
+'
+' Subrotina comentada por não ser utilizada no formulário atual
+'
+'Private Sub CmdCancelar_Click()
+'
+'    If Not FunTabelaVazia(Adodc1) Then Adodc1.Recordset.CancelUpdate
+'    PanBotoes.Enabled = True
+'    PanTipo.Visible = False
+'    subHabilitaBotoes
+'    CmdConfirmar.Caption = "Confirmar"
+'    TDBGrid1.Enabled = True
+'    TDBGrid1.SetFocus
+'
+'End Sub
 
 Private Sub CmdSaldo_Click()
 
@@ -547,7 +552,7 @@ Private Sub CmdExcluir_Click()
        
     cboLocalizar.Text = ""
     TDBGrid1.SetFocus
-    TDBGrid1.col = 0
+    TDBGrid1.Col = 0
     
     Exit Sub
     

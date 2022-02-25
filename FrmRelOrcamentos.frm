@@ -1,8 +1,8 @@
 VERSION 5.00
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Begin VB.Form FrmRelOrcamento 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Demonstrativo de Orçamentos"
@@ -1886,17 +1886,28 @@ Private Sub CmdImprimir_Click()
             Next
         End If
       End With
-'      If CboPcr.BoundText = "" And OptSinteticoAnual.Value Then
-'       Solicitação de Geraldo da APAE para que as informações de Administração, Resultado Real e Lucratividade fiquem ocultos.
-          XGR_RELATORIO.ParameterFields(1).AddCurrentValue (True)
-'      ElseIf CboPcr.BoundText <> "" And OptSinteticoAnual.Value Then
-'          XGR_RELATORIO.ParameterFields(1).AddCurrentValue (False)
-'      End If
+      
+    ' Correção de erro de estouro de indice em XGR_RELATORIO.ParameterFields,
+    ' quando o array não tem parametros
+    ' -----------------------------------------------------------------------
+      If XGR_RELATORIO.ParameterFields.Count > 0 Then
+      
+'        If CboPcr.BoundText = "" And OptSinteticoAnual.Value Then
+'         Solicitação de Geraldo da APAE para que as informações de Administração, Resultado Real e Lucratividade fiquem ocultos.
+            XGR_RELATORIO.ParameterFields(1).AddCurrentValue (True)
+'        ElseIf CboPcr.BoundText <> "" And OptSinteticoAnual.Value Then
+'            XGR_RELATORIO.ParameterFields(1).AddCurrentValue (False)
+'        End If
+
+      End If
+      
       With FrmVisRelatorios
         .SubAlterarDataSource_Subrelatorios XGR_RELATORIO, XGO_RSCABECALHO, "Empresas"
         .SubVerRelatorio XGR_RELATORIO, ""
       End With
+      
       FrmRelOrcamento.MousePointer = vbDefault
+      
   End If
 End Sub
 
@@ -2030,13 +2041,13 @@ Private Sub mskAnoInicial_LostFocus()
     'Henrique Lima
 End Sub
 Private Function funSeta_Ano_Final()
-    Dim Ano As Single
+    Dim ano As Single
     If mskMesInicial.Text = 1 Then
-        Ano = CSng(mskAnoInicial.Text)
-        mskAnoFinal.Text = Space(4 - Len(CStr(Ano))) + CStr(Ano)
+        ano = CSng(mskAnoInicial.Text)
+        mskAnoFinal.Text = Space(4 - Len(CStr(ano))) + CStr(ano)
     Else
-        Ano = CSng(mskAnoInicial.Text) + 1
-        mskAnoFinal.Text = Space(4 - Len(CStr(Ano))) + CStr(Ano)
+        ano = CSng(mskAnoInicial.Text) + 1
+        mskAnoFinal.Text = Space(4 - Len(CStr(ano))) + CStr(ano)
     End If
 End Function
 Private Function funSeta_Mes_Final()
@@ -2177,7 +2188,7 @@ End Sub
 
 Private Sub OptPeriodo_Click()
     'Henrique Lima - Configurações
-    Dim Mes, Ano As Single
+    Dim Mes, ano As Single
     
     FraPeriodoInicial.Visible = True
     FraPeriodoFinal.Visible = True
@@ -2190,13 +2201,13 @@ Private Sub OptPeriodo_Click()
     
     If mskMesInicial.Text = 1 Then
         mskMesFinal.Text = 12
-        Ano = CSng(mskAnoInicial.Text)
-        mskAnoFinal.Text = Space(4 - Len(CStr(Ano))) + CStr(Ano)
+        ano = CSng(mskAnoInicial.Text)
+        mskAnoFinal.Text = Space(4 - Len(CStr(ano))) + CStr(ano)
     Else
         Mes = CSng(mskMesInicial.Text) - 1
         mskMesFinal.Text = Space(2 - Len(CStr(Mes))) + CStr(Mes)
-        Ano = CSng(mskAnoInicial.Text) + 1
-        mskAnoFinal.Text = Space(4 - Len(CStr(Ano))) + CStr(Ano)
+        ano = CSng(mskAnoInicial.Text) + 1
+        mskAnoFinal.Text = Space(4 - Len(CStr(ano))) + CStr(ano)
     End If
     
     LblRevisao.Enabled = False
